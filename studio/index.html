@@ -1,0 +1,310 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>濞滃閰辩殑宸ヤ綔瀹?/title>
+  <style>
+    :root {
+      --pink: #ff2e88;
+      --blue: #3ec6ff;
+      --ink: #14101a;
+      --paper: #fff7fb;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0710; }
+    #app { position: fixed; inset: 0; }
+    canvas { display: block; touch-action: none; }
+
+    /* ---------- 鍔犺浇灞?---------- */
+    #loader {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #0b0710; color: var(--paper);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      transition: opacity .5s ease;
+    }
+    #loader.hide { opacity: 0; pointer-events: none; }
+    #loader .title {
+      font-size: 28px; font-weight: 900; letter-spacing: 4px;
+      color: var(--pink);
+      text-shadow: 0 0 18px rgba(255,46,136,.8), 3px 3px 0 var(--blue);
+    }
+    #loader .bar {
+      margin-top: 18px; width: 200px; height: 8px;
+      border: 2px solid var(--paper); border-radius: 99px; overflow: hidden;
+    }
+    #loader .bar i {
+      display: block; height: 100%; width: 40%;
+      background: linear-gradient(90deg, var(--pink), var(--blue));
+      animation: slide 1s linear infinite;
+    }
+    @keyframes slide { from { transform: translateX(-100%);} to { transform: translateX(250%);} }
+
+    /* ---------- 寮曞鎻愮ず ---------- */
+    #hint {
+      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+      z-index: 15; padding: 10px 22px;
+      background: rgba(20,16,26,.85); color: var(--paper);
+      border: 2px solid var(--pink); border-radius: 99px;
+      font: 600 13px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 1px;
+      box-shadow: 0 0 16px rgba(255,46,136,.45);
+      animation: breathe 2.4s ease-in-out infinite;
+      transition: opacity .6s;
+      pointer-events: none; white-space: nowrap;
+    }
+    #hint.hide { opacity: 0; }
+    @keyframes breathe { 50% { box-shadow: 0 0 28px rgba(62,198,255,.6); border-color: var(--blue);} }
+
+    /* ---------- P5 椋庤繍闀滃瓧骞?---------- */
+    #caption {
+      position: fixed; left: 5%; bottom: 15%; z-index: 25;
+      pointer-events: none; opacity: 0;
+    }
+    #caption.show { opacity: 1; animation: cap-in .3s cubic-bezier(.2,1.6,.4,1) both; }
+    #caption.out { animation: cap-out .3s ease-in both; }
+    @keyframes cap-out {
+      from { opacity: 1; transform: none; }
+      to { opacity: 0; transform: translateX(-60px) skew(-8deg) scale(.85); }
+    }
+
+    /* ---------- 浣滃搧灏侀潰婊戝姩鏉★紙鎮┖寰幆 + 3D 鍊炬枩锛?---------- */
+    #covers {
+      position: fixed; left: 0; right: 0; bottom: 31%; z-index: 24;
+      overflow: hidden; pointer-events: none;
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .45s ease, transform .45s ease;
+      perspective: 700px;
+    }
+    #covers.show { opacity: 1; transform: none; }
+    #covers .track {
+      display: flex; width: max-content;
+      animation: cover-slide 22s linear infinite;
+      transform-style: preserve-3d;
+    }
+    #covers .set { display: flex; gap: 20px; padding-right: 20px; }
+    #covers .card {
+      width: 110px; aspect-ratio: 3/4; flex: none;
+      border: 3px solid #0f0b14;
+      box-shadow: 6px 6px 0 rgba(255,46,136,.85);
+      transform: rotateY(-18deg) rotateZ(-1.5deg);
+      background: #0f0b14;
+      overflow: hidden;
+    }
+    #covers .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @keyframes cover-slide { to { transform: translateX(-50%); } }
+    #caption .cap-main {
+      display: inline-block;
+      background: #0f0b14; color: #fff;
+      font: 900 46px/1.15 "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 3px;
+      padding: 10px 26px 12px;
+      transform: skew(-10deg) rotate(-2deg);
+      clip-path: polygon(0 18%, 96% 0, 100% 80%, 4% 100%);
+      border-left: 10px solid var(--pink);
+      box-shadow: 8px 8px 0 var(--pink);
+    }
+    #caption .cap-sub {
+      margin-top: 8px; margin-left: 18px;
+      display: inline-block;
+      background: var(--pink); color: #0f0b14;
+      font: 900 17px/1 "PingFang SC", sans-serif;
+      letter-spacing: 4px;
+      padding: 6px 16px;
+      transform: skew(-10deg) rotate(-2deg);
+      clip-path: polygon(2% 20%, 100% 0, 98% 82%, 0 100%);
+    }
+    #caption .cap-sub::before { content: "鉁?"; }
+    @keyframes cap-in {
+      0% { transform: translateX(-60px) skew(-6deg) scale(.7); opacity: 0; }
+      100% { transform: none; opacity: 1; }
+    }
+    #caption .cap-main,
+    #caption .cap-sub { text-shadow: none; }
+
+    /* ---------- 璺宠繃寮€鍦?---------- */
+    #skip-intro {
+      position: fixed; right: 22px; bottom: 22px; z-index: 26;
+      padding: 8px 18px;
+      background: transparent; color: rgba(255,247,251,.65);
+      border: 2px solid rgba(255,247,251,.35); border-radius: 99px;
+      font: 600 12px/1 "PingFang SC", sans-serif; letter-spacing: 2px;
+      cursor: pointer; transition: all .15s;
+    }
+    #skip-intro:hover { color: var(--pink); border-color: var(--pink); }
+    #skip-intro.hide { display: none; }
+
+    /* ---------- 椤舵爮 UI ---------- */
+    #topbar {
+      position: fixed; top: 18px; left: 22px; right: 22px; z-index: 22;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      opacity: 0; transform: translateY(-14px);
+      transition: opacity .6s ease, transform .6s ease;
+      pointer-events: none;
+    }
+    body.ready #topbar { opacity: 1; transform: none; pointer-events: auto; }
+    .logo {
+      background: #0f0b14; color: #fff;
+      font: 900 20px/1.2 "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 2px;
+      padding: 10px 20px 10px 16px;
+      transform: skew(-8deg) rotate(-1.5deg);
+      clip-path: polygon(0 14%, 97% 0, 100% 82%, 3% 100%);
+      border-left: 8px solid var(--pink);
+      box-shadow: 5px 5px 0 var(--pink);
+      cursor: default; user-select: none;
+    }
+    .logo small {
+      display: block; font-size: 10px; font-weight: 700;
+      color: var(--blue); letter-spacing: 4px; margin-top: 2px;
+    }
+    .logo::before { content: "馃挆 "; }
+    #topbar nav { display: flex; gap: 10px; }
+    #topbar nav button {
+      background: rgba(15,11,20,.85); color: rgba(255,247,251,.9);
+      font: 700 13px/1 "PingFang SC", sans-serif; letter-spacing: 2px;
+      padding: 9px 16px;
+      border: 2px solid rgba(255,247,251,.25);
+      transform: skew(-8deg);
+      clip-path: polygon(0 14%, 97% 0, 100% 82%, 3% 100%);
+      cursor: pointer; transition: all .15s;
+    }
+    #topbar nav button:hover {
+      background: var(--pink); color: #0f0b14; border-color: var(--pink);
+    }
+
+    /* ---------- 鐗╀欢杩蜂綘鏍囩锛堝ぇ瀛楀箷娴撶缉甯搁┗锛?---------- */
+    .mini-label {
+      position: fixed; z-index: 18;
+      transform: translate(-50%, -130%) skew(-8deg) rotate(-1.5deg);
+      background: #0f0b14; color: #fff;
+      font: 900 13px/1 "PingFang SC", sans-serif;
+      letter-spacing: 2px; padding: 7px 13px;
+      border-left: 5px solid var(--pink);
+      clip-path: polygon(0 18%, 96% 0, 100% 80%, 4% 100%);
+      box-shadow: 3px 3px 0 var(--pink);
+      cursor: pointer; white-space: nowrap;
+      opacity: 0; transition: opacity .5s;
+      animation: label-bob 2.6s ease-in-out infinite;
+    }
+    .mini-label:hover { background: var(--pink); color: #0f0b14; }
+    body.ready .mini-label { opacity: 1; }
+    @keyframes label-bob { 50% { margin-top: -6px; } }
+
+    /* ---------- 婕敾椋庡脊绐?---------- */
+    #panel-mask {
+      position: fixed; inset: 0; z-index: 30;
+      background: rgba(11,7,16,.55);
+      display: none; align-items: center; justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+    #panel-mask.open { display: flex; }
+    #panel {
+      position: relative; width: min(560px, 88vw); max-height: 78vh; overflow: auto;
+      background:
+        radial-gradient(circle, rgba(255,46,136,.16) 1.6px, transparent 1.7px) 0 0/14px 14px,
+        radial-gradient(circle, rgba(62,198,255,.12) 1.6px, transparent 1.7px) 7px 7px/14px 14px,
+        var(--paper);
+      border: 4px solid var(--ink);
+      clip-path: polygon(0 4%, 3% 0, 97% 1%, 100% 5%, 99% 96%, 96% 100%, 4% 99%, 0 95%);
+      box-shadow: 8px 8px 0 var(--pink), 16px 16px 0 rgba(62,198,255,.5);
+      padding: 28px 26px 24px;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink);
+    }
+    #panel-mask.open #panel { animation: glitch-in .35s steps(6) both; }
+    @keyframes glitch-in {
+      0%   { transform: translate(-14px, 6px) skewX(-6deg); opacity: 0; filter: hue-rotate(90deg);}
+      30%  { transform: translate(10px, -4px) skewX(4deg);  opacity: 1; }
+      55%  { transform: translate(-6px, 2px);  filter: hue-rotate(-60deg);}
+      80%  { transform: translate(3px, -1px);  filter: none;}
+      100% { transform: none; }
+    }
+    #panel h2 {
+      font-size: 24px; font-weight: 900; letter-spacing: 2px;
+      color: var(--pink); -webkit-text-stroke: 1px var(--ink);
+      text-shadow: 3px 3px 0 var(--blue);
+      margin-bottom: 4px;
+    }
+    #panel .sub {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      background: var(--ink); color: var(--paper);
+      padding: 3px 10px; transform: rotate(-2deg); margin-bottom: 14px;
+    }
+    #panel .body { font-size: 14px; line-height: 1.9; }
+    #panel .placeholder-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px;
+    }
+    #panel .placeholder-grid div {
+      aspect-ratio: 3/4; border: 3px solid var(--ink); border-radius: 6px;
+      background: repeating-linear-gradient(45deg, #ffd3e8 0 8px, #d3efff 8px 16px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    #panel-close {
+      position: absolute; top: 10px; right: 12px;
+      width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 50%;
+      background: var(--pink); color: #fff; font: 900 16px/1 sans-serif;
+      cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
+      transition: transform .1s;
+    }
+    #panel-close:hover { transform: rotate(90deg) scale(1.1); background: var(--blue); }
+  </style>
+  <script type="module" crossorigin src="./assets/index-lD8_10T7.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="loader">
+    <div class="title">濞滃閰辩殑宸ヤ綔瀹?/div>
+    <div class="bar"><i></i></div>
+  </div>
+
+  <div id="topbar">
+    <div class="logo">濞滃閰辩殑宸ヤ綔瀹?small>NANA'S STUDIO</small></div>
+    <nav>
+      <button data-fly="0">浣滃搧闆?/button>
+      <button data-fly="1">娓镐箰鍥?/button>
+      <button data-fly="2">鍟嗕笟鍚堜綔</button>
+    </nav>
+  </div>
+
+  <div class="mini-label" data-fly="0">浣滃搧闆?/div>
+  <div class="mini-label" data-fly="1">娓镐箰鍥?/div>
+  <div class="mini-label" data-fly="2">鍟嗕笟鍚堜綔</div>
+
+  <div id="hint">馃柋锔?鎷栨嫿鐜粫 路 婊氳疆缂╂斁 路 鐐瑰嚮鍙戝厜鐨勭墿浠?/div>
+  <div id="caption"><span class="cap-main"></span><br /><span class="cap-sub"></span></div>
+  <div id="covers">
+    <div class="track">
+      <div class="set">
+        <div class="card"><img src="./assets/poster-main.jpg" alt="" /></div>
+        <div class="card"><img src="./assets/poster-2.jpg" alt="" /></div>
+        <div class="card"><img src="./assets/poster-4.jpg" alt="" /></div>
+        <div class="card"><img src="./assets/poster-5.jpg" alt="" /></div>
+        <div class="card"><img src="./assets/poster-6.jpg" alt="" /></div>
+        <div class="card"><img src="./assets/poster-3.jpg" alt="" /></div>
+      </div>
+      <div class="set">
+        <div class="card"><img src="./assets/poster-main.jpg" alt="" /></div>
+        <div class="card"><img src="./assets/poster-2.jpg" alt="" /></div>
+        <div class="card"><img src="./assets/poster-4.jpg" alt="" /></div>
+        <div class="card"><img src="./assets/poster-5.jpg" alt="" /></div>
+        <div class="card"><img src="./assets/poster-6.jpg" alt="" /></div>
+        <div class="card"><img src="./assets/poster-3.jpg" alt="" /></div>
+      </div>
+    </div>
+  </div>
+  <button id="skip-intro">璺宠繃寮€鍦?鈫?/button>
+
+  <div id="panel-mask">
+    <div id="panel">
+      <button id="panel-close">脳</button>
+      <h2 id="panel-title"></h2>
+      <span class="sub" id="panel-sub"></span>
+      <div class="body" id="panel-body"></div>
+    </div>
+  </div>
+
+</body>
+</html>

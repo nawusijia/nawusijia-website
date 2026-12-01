@@ -312,17 +312,41 @@
       border: 1.5px solid rgba(36, 25, 53, 0.12);
     }
     .room-img-wrap {
+      position: relative;
+      display: block;
       border-radius: 18px;
       overflow: hidden;
       border: 2px solid var(--border);
       background: #14101a;
       aspect-ratio: 16 / 10;
+      text-decoration: none;
     }
     .room-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.35s ease;
+    }
+    .room-img-wrap:hover img {
+      transform: scale(1.03);
+    }
+    .room-enter-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: var(--pink);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 var(--border);
+      transition: transform 0.18s ease;
+    }
+    .room-img-wrap:hover .room-enter-badge {
+      transform: translate(-2px, -2px);
     }
     .room-caption {
       display: flex;
@@ -723,8 +747,9 @@
             Nausicaa Studio crafts joyful, creator-grade AI software — from our multi-agent video production workbench to our live gamified learning mini program, powered by Google Gemini and Cloud.
           </p>
           <div class="hero-cta">
-            <a href="#products" class="pill-btn btn-pink" data-i18n="heroBtn1">Explore Our Products ✨</a>
-            <a href="https://github.com/nawusijia" target="_blank" rel="noopener" class="pill-btn btn-white" data-i18n="heroBtn2">GitHub Open Source ↗</a>
+            <a href="./studio/" class="pill-btn btn-pink" data-i18n="heroBtn1">Enter 3D Studio ✨</a>
+            <a href="https://www.youtube.com/@nwsj/videos" target="_blank" rel="noopener" class="pill-btn btn-white" data-i18n="heroBtnYt">YouTube Works ▶</a>
+            <a href="https://github.com/nawusijia" target="_blank" rel="noopener" class="pill-btn btn-white" data-i18n="heroBtn2">GitHub ↗</a>
           </div>
           <div class="hero-tags">
             <span class="mini-tag" data-i18n="ht1">🎬 Director Console v3.0</span>
@@ -738,9 +763,10 @@
             <div class="mac-dots"><i></i><i></i><i></i></div>
             <span class="room-url">nawusijia.com · 3D Studio</span>
           </div>
-          <div class="room-img-wrap">
+          <a href="./studio/" class="room-img-wrap" title="Enter Nana's 3D Interactive Studio">
             <img src="assets/her-room-preview.png" alt="Nausicaa 3D Interactive Studio Room Preview" />
-          </div>
+            <span class="room-enter-badge" data-i18n="enter3d">Enter 3D Room ↗</span>
+          </a>
           <div class="room-caption">
             <span data-i18n="roomCap">Nana's 3D Interactive Studio World</span>
             <span class="room-pill">Three.js · WebGL</span>
@@ -853,9 +879,12 @@
               <p data-i18n="labDesc">
                 Reusable motion graphics systems, 50+ visual style templates, and open creative workflows published on GitHub for independent video creators and AI storytellers.
               </p>
-              <div style="margin-top:18px;">
+              <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
+                <a href="https://www.youtube.com/@nwsj/videos" target="_blank" rel="noopener" class="pill-btn btn-pink" style="padding:8px 16px;font-size:13px;" data-i18n="watchYt">
+                  Watch on YouTube ▶
+                </a>
                 <a href="https://github.com/nawusijia/Nana-ai-video-packaging" target="_blank" rel="noopener" class="pill-btn btn-white" style="padding:8px 16px;font-size:13px;">
-                  Explore Open Repos ↗
+                  GitHub Repos ↗
                 </a>
               </div>
             </article>
@@ -915,6 +944,10 @@
               <a href="https://nawusijia.com">https://nawusijia.com</a>
             </div>
             <div class="c-row">
+              <small>YouTube</small>
+              <a href="https://www.youtube.com/@nwsj/videos" target="_blank" rel="noopener">youtube.com/@nwsj</a>
+            </div>
+            <div class="c-row">
               <small>GitHub</small>
               <a href="https://github.com/nawusijia" target="_blank" rel="noopener">github.com/nawusijia</a>
             </div>
@@ -947,8 +980,11 @@
         heroTitleHl: "AI-Native",
         heroTitlePost: "Tools for Creators & Kids",
         heroDesc: "Nausicaa Studio crafts joyful, creator-grade AI software — from our multi-agent video production workbench to our live gamified learning mini program, powered by Google Gemini and Cloud.",
-        heroBtn1: "Explore Our Products ✨",
-        heroBtn2: "GitHub Open Source ↗",
+        heroBtn1: "Enter 3D Studio ✨",
+        heroBtnYt: "YouTube Works ▶",
+        heroBtn2: "GitHub ↗",
+        enter3d: "Enter 3D Room ↗",
+        watchYt: "Watch on YouTube ▶",
         ht1: "🎬 Director Console v3.0",
         ht2: "🐱 MiaoCi Academy (Live)",
         ht3: "☁️ Built with Gemini & GCP",
@@ -1015,8 +1051,11 @@
         heroTitleHl: "AI 原生",
         heroTitlePost: "创作与学习产品",
         heroDesc: "娜乌斯嘉工作室（Nausicaa Studio）专注打造有温度的 AI 软件——从多 Agent 视频导演工作台到已上线的少儿游戏化学习小程序，基于 Google Gemini 与 Cloud 构建。",
-        heroBtn1: "看看我们的产品 ✨",
-        heroBtn2: "GitHub 开源项目 ↗",
+        heroBtn1: "进入 3D 工作室 ✨",
+        heroBtnYt: "YouTube 作品集 ▶",
+        heroBtn2: "GitHub ↗",
+        enter3d: "点击进入 3D 房间 ↗",
+        watchYt: "去 YouTube 看作品 ▶",
         ht1: "🎬 全能导演台 3.0",
         ht2: "🐱 喵词学社（已上线）",
         ht3: "☁️ Gemini & Google Cloud 驱动",
