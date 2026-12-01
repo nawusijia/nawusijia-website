@@ -3,62 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nausicaa Studio — AI-Native Creative Tools & Interactive Products</title>
-  <meta name="description" content="Nausicaa Studio builds AI-native creative production software and interactive learning apps, including Nana Director Console and MiaoCi Academy." />
+  <title>Nausicaa Studio — Cute & Playful AI Creative Tools</title>
+  <meta name="description" content="Nausicaa Studio builds playful, human-centered AI creative tools and gamified learning apps, including Nana Director Console and MiaoCi Academy." />
+  <link rel="icon" type="image/png" href="assets/miaoci-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07090f;
-      --bg-elev: #0d111d;
-      --surface: rgba(17, 22, 36, 0.72);
-      --surface-hover: rgba(24, 31, 50, 0.9);
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(167, 139, 250, 0.35);
-      --text: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent-1: #8b5cf6;
-      --accent-2: #38bdf8;
-      --accent-3: #f472b6;
-      --green: #34d399;
-      --radius: 20px;
-      --max-w: 1180px;
+      --bg: #fff8fc;
+      --surface: #ffffff;
+      --surface-soft: #fff1f8;
+      --ink: #241935;
+      --ink-soft: #5f5275;
+      --ink-muted: #8b7da1;
+      --pink: #ff3b9a;
+      --pink-soft: #ffe3f1;
+      --sky: #38bdf8;
+      --sky-soft: #e0f5ff;
+      --lavender: #9b7bff;
+      --lavender-soft: #efeaff;
+      --mint: #22c58b;
+      --mint-soft: #defcf0;
+      --butter: #ffcf4d;
+      --butter-soft: #fff6d6;
+      --border: #241935;
+      --border-soft: rgba(36, 25, 53, 0.12);
+      --shadow-pop: 5px 5px 0 #241935;
+      --shadow-soft: 0 14px 36px rgba(255, 59, 154, 0.1);
+      --radius: 26px;
+      --max-w: 1140px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
       line-height: 1.65;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient Background */
-    .bg-glow {
+    /* Soft Candy Background */
+    .bg-clouds {
       position: fixed;
       inset: 0;
+      z-index: -2;
       pointer-events: none;
-      z-index: -1;
       background:
-        radial-gradient(600px circle at 15% 10%, rgba(139, 92, 246, 0.16), transparent 60%),
-        radial-gradient(520px circle at 85% 18%, rgba(56, 189, 248, 0.12), transparent 55%),
-        radial-gradient(500px circle at 50% 90%, rgba(244, 114, 182, 0.08), transparent 60%);
+        radial-gradient(520px circle at 10% 8%, rgba(255, 168, 217, 0.35), transparent 62%),
+        radial-gradient(500px circle at 92% 12%, rgba(147, 224, 255, 0.36), transparent 60%),
+        radial-gradient(480px circle at 82% 84%, rgba(203, 184, 255, 0.3), transparent 62%),
+        radial-gradient(440px circle at 15% 88%, rgba(255, 224, 150, 0.28), transparent 62%);
     }
-    .grid-overlay {
+    .bg-dots {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       z-index: -1;
-      background-image:
-        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%);
+      pointer-events: none;
+      background-image: radial-gradient(rgba(36, 25, 53, 0.08) 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.25));
     }
 
     .container {
@@ -68,543 +75,632 @@
       padding: 0 24px;
     }
 
-    /* Header */
+    /* Sticky Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      backdrop-filter: blur(18px);
-      background: rgba(7, 9, 15, 0.72);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 248, 252, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid rgba(36, 25, 53, 0.08);
     }
     .nav-inner {
-      height: 72px;
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--text);
+      color: var(--ink);
     }
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 700;
-      font-size: 17px;
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 2.5px solid var(--border);
+      box-shadow: 3px 3px 0 var(--pink);
+      overflow: hidden;
+      background: var(--pink-soft);
+      flex-shrink: 0;
     }
-    .brand-name {
-      font-family: "Space Grotesk", sans-serif;
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-title {
+      font-family: "Fredoka", "PingFang SC", sans-serif;
       font-weight: 700;
-      font-size: 17px;
-      letter-spacing: -0.02em;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
     }
     .brand-sub {
       display: block;
       font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--pink);
+      letter-spacing: 0.04em;
     }
     nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
     nav a {
-      color: var(--text-secondary);
       text-decoration: none;
+      color: var(--ink-soft);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 700;
       transition: color 0.2s;
     }
-    nav a:hover { color: var(--text); }
+    nav a:hover { color: var(--pink); }
 
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .lang-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .lang-btn:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-      background: rgba(139, 92, 246, 0.12);
-    }
-    .btn {
+    .pill-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
+      border: 2.5px solid var(--border);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-1), #6366f1);
+    .pill-btn:hover {
+      transform: translate(-2px, -2px);
+    }
+    .pill-btn:active {
+      transform: translate(1px, 1px);
+    }
+    .btn-pink {
+      background: var(--pink);
       color: #fff;
-      box-shadow: 0 8px 28px rgba(139, 92, 246, 0.35);
+      box-shadow: 4px 4px 0 var(--border);
     }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 32px rgba(139, 92, 246, 0.5);
+    .btn-pink:hover { box-shadow: 6px 6px 0 var(--border); }
+    .btn-white {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 4px 4px 0 var(--border);
     }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-ghost:hover {
-      border-color: var(--border-strong);
-      background: rgba(255, 255, 255, 0.07);
+    .btn-white:hover { box-shadow: 6px 6px 0 var(--border); }
+    .lang-btn {
+      background: var(--butter-soft);
+      color: var(--ink);
+      padding: 8px 14px;
+      font-size: 13px;
+      box-shadow: 3px 3px 0 var(--border);
     }
 
     /* Hero */
     .hero {
-      padding: 88px 0 64px;
+      padding: 64px 0 56px;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
       align-items: center;
     }
-    .pill {
+    .sticker-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
-      background: rgba(139, 92, 246, 0.1);
-      border: 1px solid rgba(139, 92, 246, 0.28);
-      color: #c4b5fd;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 22px;
-    }
-    .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 12px var(--green);
-    }
-    h1 {
-      font-family: "Space Grotesk", "PingFang SC", sans-serif;
-      font-size: clamp(36px, 4.8vw, 56px);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
+      background: #fff;
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 var(--sky);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
       margin-bottom: 20px;
     }
-    .gradient-text {
-      background: linear-gradient(120deg, #fff 15%, #c4b5fd 55%, #38bdf8 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .sticker-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pink);
+      display: inline-block;
+    }
+    h1 {
+      font-family: "Fredoka", "PingFang SC", sans-serif;
+      font-size: clamp(36px, 4.6vw, 54px);
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .hl-pink {
+      color: var(--pink);
+      position: relative;
+      display: inline-block;
+    }
+    .hl-pink::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 10px;
+      background: rgba(255, 207, 77, 0.55);
+      z-index: -1;
+      border-radius: 99px;
     }
     .hero-desc {
-      font-size: 17px;
-      color: var(--text-secondary);
-      max-width: 560px;
-      margin-bottom: 30px;
+      font-size: 16.5px;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin-bottom: 28px;
     }
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 36px;
+      gap: 14px;
+      margin-bottom: 28px;
     }
-    .hero-metrics {
+    .hero-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 28px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
+      gap: 10px;
     }
-    .metric strong {
-      display: block;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 22px;
-      color: var(--text);
-    }
-    .metric span {
-      font-size: 12px;
-      color: var(--text-muted);
+    .mini-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      color: var(--ink-soft);
     }
 
-    /* Interactive Pipeline Card */
-    .console-card {
-      background: linear-gradient(160deg, rgba(19, 25, 42, 0.92), rgba(11, 15, 26, 0.95));
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    /* 3D Room Showcase Frame */
+    .room-frame {
+      position: relative;
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: 8px 8px 0 var(--border);
+      transform: rotate(0.8deg);
+      transition: transform 0.25s ease;
     }
-    .console-top {
+    .room-frame:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+    .room-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 4px 6px 12px;
     }
-    .dots {
+    .mac-dots {
       display: flex;
       gap: 6px;
     }
-    .dots i {
-      width: 10px;
-      height: 10px;
+    .mac-dots i {
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      background: rgba(148, 163, 184, 0.25);
+      border: 1.8px solid var(--border);
       display: block;
     }
-    .dots i:first-child { background: #fb7185; }
-    .dots i:nth-child(2) { background: #fbbf24; }
-    .dots i:nth-child(3) { background: #34d399; }
-    .console-label {
+    .mac-dots i:nth-child(1) { background: #ff6b9d; }
+    .mac-dots i:nth-child(2) { background: #ffcf4d; }
+    .mac-dots i:nth-child(3) { background: #4ade80; }
+    .room-url {
       font-size: 12px;
-      color: var(--text-secondary);
-      font-family: "Space Grotesk", monospace;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: var(--surface-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(36, 25, 53, 0.12);
     }
-    .pipeline-list {
-      display: grid;
-      gap: 10px;
+    .room-img-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #14101a;
+      aspect-ratio: 16 / 10;
     }
-    .pipe-item {
+    .room-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .room-caption {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .pipe-item:hover, .pipe-item.active {
-      background: rgba(139, 92, 246, 0.12);
-      border-color: rgba(139, 92, 246, 0.45);
-    }
-    .pipe-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .pipe-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(139, 92, 246, 0.18);
-      color: #c4b5fd;
-      font-family: "Space Grotesk", monospace;
-      font-size: 12px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .pipe-title {
+      gap: 10px;
+      padding: 12px 6px 4px;
       font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
+      font-weight: 700;
+      color: var(--ink);
     }
-    .pipe-sub {
+    .room-pill {
       font-size: 11px;
-      color: var(--text-muted);
-    }
-    .pipe-badge {
-      font-size: 11px;
-      padding: 3px 9px;
+      background: var(--lavender-soft);
+      color: #6d4aff;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(52, 211, 153, 0.12);
-      color: var(--green);
-      font-weight: 600;
-      white-space: nowrap;
+      font-weight: 800;
     }
 
     /* Sections */
     section {
-      padding: 72px 0;
+      padding: 58px 0;
     }
-    .section-head {
+    .sec-head {
+      margin-bottom: 34px;
       max-width: 660px;
-      margin-bottom: 42px;
     }
-    .eyebrow {
+    .sec-kicker {
+      display: inline-block;
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      font-weight: 800;
       text-transform: uppercase;
-      color: var(--accent-2);
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink);
       margin-bottom: 10px;
     }
     h2 {
-      font-family: "Space Grotesk", "PingFang SC", sans-serif;
-      font-size: clamp(26px, 3.2vw, 38px);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      font-family: "Fredoka", "PingFang SC", sans-serif;
+      font-size: clamp(28px, 3.4vw, 38px);
+      line-height: 1.18;
+      margin-bottom: 10px;
     }
-    .section-head p {
-      color: var(--text-secondary);
+    .sec-head p {
+      color: var(--ink-soft);
       font-size: 16px;
     }
 
-    /* Products Grid */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    /* Pop Cards */
+    .pop-card {
+      background: #fff;
+      border: 2.5px solid var(--border);
       border-radius: var(--radius);
       padding: 30px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      box-shadow: var(--shadow-pop);
     }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
-    }
-    .card-full {
-      grid-column: 1 / -1;
+    .products-stack {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+    }
+
+    /* Director Console Card */
+    .dc-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 28px;
       align-items: center;
     }
-    .card-tag-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .status-chip {
+    .chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent-2);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-weight: 800;
+      border: 1.8px solid var(--border);
     }
-    .status-chip.live {
-      background: rgba(52, 211, 153, 0.12);
-      color: var(--green);
-      border-color: rgba(52, 211, 153, 0.25);
+    .chip-lav { background: var(--lavender-soft); color: #5b38e6; }
+    .chip-mint { background: var(--mint-soft); color: #0f8a5f; }
+    .chip-sky { background: var(--sky-soft); color: #0277bd; }
+
+    .pop-card h3 {
+      font-family: "Fredoka", "PingFang SC", sans-serif;
+      font-size: 26px;
+      margin: 12px 0 10px;
+      line-height: 1.2;
     }
-    .card h3 {
-      font-family: "Space Grotesk", "PingFang SC", sans-serif;
-      font-size: 24px;
-      letter-spacing: -0.02em;
-    }
-    .card p {
-      color: var(--text-secondary);
+    .pop-card p {
+      color: var(--ink-soft);
       font-size: 15px;
     }
-    .feature-pills {
+    .tag-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 18px;
     }
-    .feature-pills span {
-      font-size: 12px;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 8px;
+    .tag-row span {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1.5px solid rgba(255, 59, 154, 0.22);
+      color: var(--ink);
     }
-    .module-mini-grid {
+
+    .pipe-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-    .mini-box {
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(7, 9, 15, 0.55);
-      border: 1px solid var(--border);
+    .pipe-step {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 3px 3px 0 rgba(36, 25, 53, 0.14);
+      transition: transform 0.18s ease;
     }
-    .mini-box strong {
-      display: block;
+    .pipe-step:hover { transform: translateY(-2px); }
+    .pipe-step .num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 700;
       font-size: 13px;
-      color: var(--text);
+      border: 2px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .pipe-step:nth-child(1) .num { background: var(--pink-soft); color: var(--pink); }
+    .pipe-step:nth-child(2) .num { background: var(--sky-soft); color: #0284c7; }
+    .pipe-step:nth-child(3) .num { background: var(--lavender-soft); color: #6d4aff; }
+    .pipe-step:nth-child(4) .num { background: var(--mint-soft); color: #059669; }
+    .pipe-step strong {
+      display: block;
+      font-size: 14px;
       margin-bottom: 4px;
     }
-    .mini-box span {
-      font-size: 12px;
-      color: var(--text-muted);
+    .pipe-step span {
+      font-size: 12.5px;
+      color: var(--ink-soft);
       line-height: 1.45;
       display: block;
     }
 
-    /* Stack / Architecture */
+    /* MiaoCi Academy Card */
+    .mc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .mc-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 14px;
+      margin-bottom: 12px;
+    }
+    .mc-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      border: 2.5px solid var(--border);
+      box-shadow: 4px 4px 0 var(--butter);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--pink-soft);
+    }
+    .mc-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mc-visuals {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .phone-shot {
+      border-radius: 20px;
+      border: 2.5px solid var(--border);
+      overflow: hidden;
+      background: var(--pink-soft);
+      box-shadow: 4px 4px 0 var(--border);
+      aspect-ratio: 9 / 15;
+      max-height: 280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .phone-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .qr-box {
+      border-radius: 20px;
+      border: 2.5px dashed rgba(36, 25, 53, 0.35);
+      background: linear-gradient(160deg, var(--butter-soft), #fff);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .qr-box img {
+      width: 112px;
+      height: 112px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      object-fit: cover;
+      background: #fff;
+    }
+    .qr-box strong {
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .qr-box small {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    /* Two-column lower cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    /* Tech Stack */
     .stack-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
     .stack-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 22px;
       padding: 24px;
+      box-shadow: 4px 4px 0 var(--border);
     }
-    .stack-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(139, 92, 246, 0.14);
-      border: 1px solid rgba(139, 92, 246, 0.3);
+    .stack-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
       display: grid;
       place-items: center;
-      font-size: 18px;
-      margin-bottom: 16px;
+      font-size: 20px;
+      margin-bottom: 14px;
     }
+    .stack-card:nth-child(1) .stack-badge { background: var(--sky-soft); }
+    .stack-card:nth-child(2) .stack-badge { background: var(--pink-soft); }
+    .stack-card:nth-child(3) .stack-badge { background: var(--butter-soft); }
     .stack-card h3 {
-      font-size: 17px;
+      font-family: "Fredoka", "PingFang SC", sans-serif;
+      font-size: 19px;
       margin-bottom: 8px;
-      font-family: "Space Grotesk", "PingFang SC", sans-serif;
     }
     .stack-card p {
       font-size: 14px;
-      color: var(--text-secondary);
+      color: var(--ink-soft);
     }
 
     /* About & Contact */
-    .about-box {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(56, 189, 248, 0.07));
-      border: 1px solid var(--border-strong);
-      border-radius: 24px;
-      padding: 40px;
+    .about-card {
+      background: linear-gradient(135deg, #fff1f8, #eef9ff 55%, #f5f0ff);
+      border: 2.5px solid var(--border);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 6px 6px 0 var(--border);
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 32px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
       align-items: center;
     }
-    .contact-panel {
-      background: rgba(7, 9, 15, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+    .contact-box {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
       display: grid;
       gap: 14px;
+      box-shadow: 4px 4px 0 rgba(36, 25, 53, 0.14);
     }
-    .contact-row {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .contact-row small {
+    .c-row small {
+      display: block;
       font-size: 11px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-muted);
+      color: var(--pink);
     }
-    .contact-row a, .contact-row span {
-      color: var(--text);
+    .c-row a, .c-row span {
+      color: var(--ink);
       text-decoration: none;
-      font-weight: 500;
-      font-size: 14px;
+      font-weight: 700;
+      font-size: 14.5px;
     }
-    .contact-row a:hover { color: var(--accent-2); }
+    .c-row a:hover { color: var(--pink); }
 
     footer {
-      padding: 36px 0 48px;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
+      padding: 32px 0 48px;
+      color: var(--ink-muted);
       font-size: 13px;
+      font-weight: 600;
     }
     .footer-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 2px dashed rgba(36, 25, 53, 0.12);
     }
     .footer-links {
       display: flex;
-      gap: 20px;
+      gap: 18px;
     }
     .footer-links a {
-      color: var(--text-secondary);
+      color: var(--ink-soft);
       text-decoration: none;
     }
-    .footer-links a:hover { color: var(--text); }
+    .footer-links a:hover { color: var(--pink); }
 
     @media (max-width: 920px) {
       nav { display: none; }
-      .hero-grid, .products-grid, .card-full, .stack-grid, .about-box {
+      .hero-grid, .dc-grid, .mc-grid, .two-col, .stack-grid, .about-card {
         grid-template-columns: 1fr;
       }
-      .hero { padding: 56px 0 40px; }
-      .about-box { padding: 28px; }
+      .room-frame { transform: none; }
     }
     @media (max-width: 540px) {
-      .module-mini-grid { grid-template-columns: 1fr; }
+      .pipe-grid, .mc-visuals { grid-template-columns: 1fr; }
+      .pop-card, .about-card { padding: 22px; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-glow"></div>
-  <div class="grid-overlay"></div>
+  <div class="bg-clouds"></div>
+  <div class="bg-dots"></div>
 
   <header>
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <div class="brand-mark">N</div>
+        <div class="brand-avatar">
+          <img src="assets/miaoci-icon.png" alt="Nausicaa Studio Mascot" />
+        </div>
         <div>
-          <span class="brand-name">Nausicaa Studio</span>
-          <span class="brand-sub" data-i18n="brandSub">AI Creative & EdTech Lab</span>
+          <span class="brand-title">Nausicaa Studio</span>
+          <span class="brand-sub" data-i18n="brandSub">AI Creative & EdTech Studio</span>
         </div>
       </a>
       <nav>
         <a href="#products" data-i18n="navProducts">Products</a>
-        <a href="#architecture" data-i18n="navArch">AI Stack</a>
+        <a href="#stack" data-i18n="navStack">AI Stack</a>
         <a href="#about" data-i18n="navAbout">About</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button class="lang-btn" id="langToggle" aria-label="Switch language">中文</button>
-        <a href="mailto:hello@nawusijia.com" class="btn btn-primary" data-i18n="navCta">Get in Touch</a>
+        <button class="pill-btn lang-btn" id="langToggle">中文</button>
+        <a href="mailto:hello@nawusijia.com" class="pill-btn btn-pink" data-i18n="navCta">Say Hello</a>
       </div>
     </div>
   </header>
@@ -613,82 +709,40 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="pill">
-            <span class="pill-dot"></span>
-            <span data-i18n="heroBadge">Building AI-Native Production & Learning Software</span>
+          <div class="sticker-badge">
+            <span class="sticker-dot"></span>
+            <span data-i18n="heroBadge">Indie AI Studio · Animation × Psychology × Code</span>
           </div>
           <h1>
-            <span class="gradient-text" data-i18n="heroTitle">AI-Native Tools for Storytelling & Interactive Learning</span>
+            <span data-i18n="heroTitlePre">Playful</span>
+            <span class="hl-pink" data-i18n="heroTitleHl">AI-Native</span>
+            <span data-i18n="heroTitlePost">Tools for Creators & Kids</span>
           </h1>
           <p class="hero-desc" data-i18n="heroDesc">
-            Nausicaa Studio builds multi-agent creative workbenches and gamified learning applications — turning fragmented generative AI workflows into reliable, creator-grade products powered by Gemini and Google Cloud.
+            Nausicaa Studio crafts joyful, creator-grade AI software — from our multi-agent video production workbench to our live gamified learning mini program, powered by Google Gemini and Cloud.
           </p>
           <div class="hero-cta">
-            <a href="#products" class="btn btn-primary" data-i18n="heroBtn1">Explore Products</a>
-            <a href="https://github.com/nawusijia" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="heroBtn2">GitHub Open Source</a>
+            <a href="#products" class="pill-btn btn-pink" data-i18n="heroBtn1">Explore Our Products ✨</a>
+            <a href="https://github.com/nawusijia" target="_blank" rel="noopener" class="pill-btn btn-white" data-i18n="heroBtn2">GitHub Open Source ↗</a>
           </div>
-          <div class="hero-metrics">
-            <div class="metric">
-              <strong>v3.0</strong>
-              <span data-i18n="m1">Director Console Pipeline</span>
-            </div>
-            <div class="metric">
-              <strong>Live</strong>
-              <span data-i18n="m2">MiaoCi Mini Program App</span>
-            </div>
-            <div class="metric">
-              <strong>Multi-Agent</strong>
-              <span data-i18n="m3">Gemini & Vertex AI Architecture</span>
-            </div>
+          <div class="hero-tags">
+            <span class="mini-tag" data-i18n="ht1">🎬 Director Console v3.0</span>
+            <span class="mini-tag" data-i18n="ht2">🐱 MiaoCi Academy (Live)</span>
+            <span class="mini-tag" data-i18n="ht3">☁️ Built with Gemini & GCP</span>
           </div>
         </div>
 
-        <div class="console-card" aria-label="Director Console Pipeline Preview">
-          <div class="console-top">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <span class="console-label">nana-director-console · v3.0</span>
+        <div class="room-frame">
+          <div class="room-bar">
+            <div class="mac-dots"><i></i><i></i><i></i></div>
+            <span class="room-url">nawusijia.com · 3D Studio</span>
           </div>
-          <div class="pipeline-list" id="pipelineList">
-            <div class="pipe-item active">
-              <div class="pipe-left">
-                <div class="pipe-num">01</div>
-                <div>
-                  <div class="pipe-title" data-i18n="p1t">Asset Library & Continuity</div>
-                  <div class="pipe-sub" data-i18n="p1s">Characters, scenes, props & visual anchors</div>
-                </div>
-              </div>
-              <span class="pipe-badge">Active</span>
-            </div>
-            <div class="pipe-item">
-              <div class="pipe-left">
-                <div class="pipe-num">02</div>
-                <div>
-                  <div class="pipe-title" data-i18n="p2t">Storyboard & Blocking Engine</div>
-                  <div class="pipe-sub" data-i18n="p2s">Script breakdown, camera beats & 180° rule check</div>
-                </div>
-              </div>
-              <span class="pipe-badge">Gemini</span>
-            </div>
-            <div class="pipe-item">
-              <div class="pipe-left">
-                <div class="pipe-num">03</div>
-                <div>
-                  <div class="pipe-title" data-i18n="p3t">15s Shot Refiner & Long-Take</div>
-                  <div class="pipe-sub" data-i18n="p3s">Pacing, motion choreography & spatial consistency</div>
-                </div>
-              </div>
-              <span class="pipe-badge">Pipeline</span>
-            </div>
-            <div class="pipe-item">
-              <div class="pipe-left">
-                <div class="pipe-num">04</div>
-                <div>
-                  <div class="pipe-title" data-i18n="p4t">Multi-Model Render Orchestration</div>
-                  <div class="pipe-sub" data-i18n="p4s">Batch video/image dispatch & version review</div>
-                </div>
-              </div>
-              <span class="pipe-badge">Cloud</span>
-            </div>
+          <div class="room-img-wrap">
+            <img src="assets/her-room-preview.png" alt="Nausicaa 3D Interactive Studio Room Preview" />
+          </div>
+          <div class="room-caption">
+            <span data-i18n="roomCap">Nana's 3D Interactive Studio World</span>
+            <span class="room-pill">Three.js · WebGL</span>
           </div>
         </div>
       </div>
@@ -696,110 +750,141 @@
 
     <section id="products">
       <div class="container">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="prodEyebrow">Products</div>
-          <h2 data-i18n="prodHeading">Shipped & In-Production AI Software</h2>
-          <p data-i18n="prodSub">We combine animation direction, cognitive psychology, and multi-agent engineering to build practical software for creators and learners.</p>
+        <div class="sec-head">
+          <span class="sec-kicker" data-i18n="prodKicker">Our Products</span>
+          <h2 data-i18n="prodTitle">Made with Love, Shipped with AI</h2>
+          <p data-i18n="prodSub">Real software designed from the perspective of an animation director and psychology graduate — practical, expressive, and delightful to use.</p>
         </div>
 
-        <div class="products-grid">
-          <!-- Flagship Product: Director Console -->
-          <article class="card card-full">
-            <div style="display:flex;flex-direction:column;gap:16px;">
-              <div class="card-tag-row">
-                <span class="status-chip" data-i18n="dcBadge">Flagship Product · v3.0</span>
-              </div>
+        <div class="products-stack">
+          <!-- Product 1: Director Console 3.0 -->
+          <article class="pop-card dc-grid">
+            <div>
+              <span class="chip chip-lav" data-i18n="dcBadge">🎬 Flagship Product · v3.0</span>
               <h3 data-i18n="dcTitle">Nana Director Console</h3>
               <p data-i18n="dcDesc">
-                An end-to-end AI video production workbench that consolidates script decomposition, character/scene asset management, 3D whitebox blocking pre-visualization, storyboard generation, and batch video model orchestration into a single traceable studio pipeline.
+                An all-in-one AI video production studio that turns scattered generative tools into a joyful, traceable filmmaking pipeline — covering asset vaults, storyboarding, 3D whitebox blocking pre-visualization, and multi-agent render orchestration.
               </p>
-              <div class="feature-pills">
-                <span data-i18n="dcTag1">Multi-Agent Storyboarding</span>
-                <span data-i18n="dcTag2">Visual Consistency Lock</span>
-                <span data-i18n="dcTag3">3D Blocking Pre-Vis</span>
-                <span data-i18n="dcTag4">Batch Render Queue</span>
+              <div class="tag-row">
+                <span data-i18n="dcT1">Multi-Agent Pipeline</span>
+                <span data-i18n="dcT2">Visual Consistency</span>
+                <span data-i18n="dcT3">3D Whitebox Pre-Vis</span>
+                <span data-i18n="dcT4">Batch Video Dispatch</span>
               </div>
             </div>
-            <div class="module-mini-grid">
-              <div class="mini-box">
-                <strong data-i18n="mod1t">Asset Vault</strong>
-                <span data-i18n="mod1s">Unified character sheets, environments, prompts & clip versions.</span>
+            <div class="pipe-grid">
+              <div class="pipe-step">
+                <span class="num">01</span>
+                <strong data-i18n="p1t">Asset Vault</strong>
+                <span data-i18n="p1s">Characters, scenes, style guides & clip versions in one clean home.</span>
               </div>
-              <div class="mini-box">
-                <strong data-i18n="mod2t">Storyboard Engine</strong>
-                <span data-i18n="mod2s">Structured shot lists, framing geometry & dialogue timing.</span>
+              <div class="pipe-step">
+                <span class="num">02</span>
+                <strong data-i18n="p2t">Storyboard & Pre-Vis</strong>
+                <span data-i18n="p2s">Script breakdown, shot geometry & automatic 180° axis-crossing checks.</span>
               </div>
-              <div class="mini-box">
-                <strong data-i18n="mod3t">15s Shot Refiner</strong>
-                <span data-i18n="mod3s">Micro-pacing optimization for camera movement & audio beats.</span>
+              <div class="pipe-step">
+                <span class="num">03</span>
+                <strong data-i18n="p3t">Multi-Agent Direction</strong>
+                <span data-i18n="p3s">Specialized AI agents coordinate prompts, image/video generation & queues.</span>
               </div>
-              <div class="mini-box">
-                <strong data-i18n="mod4t">Review & Handoff</strong>
-                <span data-i18n="mod4s">Automated QA checks for continuity, axis crossing & export.</span>
+              <div class="pipe-step">
+                <span class="num">04</span>
+                <strong data-i18n="p4t">Review & Delivery</strong>
+                <span data-i18n="p4s">Continuity QA, frame review & ready-to-publish project exports.</span>
               </div>
             </div>
           </article>
 
           <!-- Product 2: MiaoCi Academy -->
-          <article class="card">
-            <div class="card-tag-row">
-              <span class="status-chip live" data-i18n="mcBadge">Live · WeChat Mini Program</span>
+          <article class="pop-card mc-grid">
+            <div>
+              <span class="chip chip-mint" data-i18n="mcBadge">✨ Live · WeChat Mini Program</span>
+              <div class="mc-header">
+                <div class="mc-icon">
+                  <img src="assets/miaoci-icon.png" alt="MiaoCi Academy App Icon" />
+                </div>
+                <div>
+                  <h3 style="margin:0 0 4px;" data-i18n="mcTitle">MiaoCi Academy (喵词学社)</h3>
+                  <span style="font-size:13px;font-weight:700;color:var(--pink);" data-i18n="mcSub">Gamified AI Language Learning for Kids</span>
+                </div>
+              </div>
+              <p data-i18n="mcDesc">
+                A live WeChat Mini Program helping elementary learners master English vocabulary, Chinese characters, and Pinyin through an adorable cat-collection, dress-up, and tower-climb adventure rooted in child motivation psychology.
+              </p>
+              <div class="tag-row">
+                <span data-i18n="mcT1">English + Hanzi + Pinyin</span>
+                <span data-i18n="mcT2">Cat Collection & Dress-Up</span>
+                <span data-i18n="mcT3">Smart Review Book</span>
+              </div>
             </div>
-            <h3 data-i18n="mcTitle">MiaoCi Academy (喵词学社)</h3>
-            <p data-i18n="mcDesc">
-              A live AI-assisted interactive learning application for elementary students, uniting English vocabulary, Chinese characters, and Pinyin mastery with an engaging cat-collection and tower-climb game loop designed around child psychology.
-            </p>
-            <div class="feature-pills">
-              <span data-i18n="mcTag1">WeChat Mini Program</span>
-              <span data-i18n="mcTag2">English + Chinese + Pinyin</span>
-              <span data-i18n="mcTag3">Gamified Retention</span>
+
+            <div class="mc-visuals">
+              <div class="phone-shot">
+                <img src="assets/miaoci-home.png" alt="MiaoCi Academy Mini Program Screenshot" />
+              </div>
+              <div class="qr-box">
+                <img src="assets/miaoci-icon.png" alt="MiaoCi WeChat Mini Program" />
+                <strong data-i18n="qrTitle">WeChat Mini Program</strong>
+                <small data-i18n="qrDesc">Search "喵词学社" in WeChat to play & learn with cute cats!</small>
+              </div>
             </div>
           </article>
 
-          <!-- Product 3: Open Source Lab -->
-          <article class="card">
-            <div class="card-tag-row">
-              <span class="status-chip" data-i18n="osBadge">Open Source · Web Tools</span>
-            </div>
-            <h3 data-i18n="osTitle">Nana Whitebox & Creator Tools</h3>
-            <p data-i18n="osDesc">
-              Browser-based pre-visualization utilities for AI filmmakers — including spatial staging calculation, automatic 180-degree axis-crossing detection, dialogue duration estimation, and motion graphics presets published openly on GitHub.
-            </p>
-            <div class="feature-pills">
-              <a href="https://github.com/nawusijia/nana-whitebox" target="_blank" rel="noopener" style="text-decoration:none;">
-                <span>github.com/nawusijia/nana-whitebox ↗</span>
-              </a>
-              <a href="https://github.com/nawusijia/Nana-ai-video-packaging" target="_blank" rel="noopener" style="text-decoration:none;">
-                <span>ai-video-packaging ↗</span>
-              </a>
-            </div>
-          </article>
+          <!-- Open Source & 3D Lab -->
+          <div class="two-col">
+            <article class="pop-card">
+              <span class="chip chip-sky" data-i18n="osBadge">🛠 Open Source</span>
+              <h3 data-i18n="osTitle">Nana Whitebox Pre-Vis</h3>
+              <p data-i18n="osDesc">
+                An open-source web tool for AI filmmakers that computes character staging (left/right screen geography), flags 180° axis-crossing errors, and estimates dialogue duration before rendering.
+              </p>
+              <div style="margin-top:18px;">
+                <a href="https://github.com/nawusijia/nana-whitebox" target="_blank" rel="noopener" class="pill-btn btn-white" style="padding:8px 16px;font-size:13px;">
+                  github.com/nawusijia/nana-whitebox ↗
+                </a>
+              </div>
+            </article>
+
+            <article class="pop-card">
+              <span class="chip chip-lav" data-i18n="labBadge">🎨 Creative Packaging</span>
+              <h3 data-i18n="labTitle">AI Video & Motion Lab</h3>
+              <p data-i18n="labDesc">
+                Reusable motion graphics systems, 50+ visual style templates, and open creative workflows published on GitHub for independent video creators and AI storytellers.
+              </p>
+              <div style="margin-top:18px;">
+                <a href="https://github.com/nawusijia/Nana-ai-video-packaging" target="_blank" rel="noopener" class="pill-btn btn-white" style="padding:8px 16px;font-size:13px;">
+                  Explore Open Repos ↗
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="architecture">
+    <section id="stack">
       <div class="container">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="archEyebrow">Technology</div>
-          <h2 data-i18n="archHeading">Powered by Multimodal AI & Cloud Infrastructure</h2>
-          <p data-i18n="archSub">Our core products are engineered around structured LLM reasoning, multimodal generation, and deterministic creative workflows.</p>
+        <div class="sec-head">
+          <span class="sec-kicker" data-i18n="stackKicker">AI & Cloud Stack</span>
+          <h2 data-i18n="stackTitle">Cute Outside, Serious AI Inside</h2>
+          <p data-i18n="stackSub">Every product is backed by multimodal reasoning, structured agent pipelines, and cloud-native scalability.</p>
         </div>
         <div class="stack-grid">
           <div class="stack-card">
-            <div class="stack-icon">✦</div>
-            <h3 data-i18n="s1t">Gemini & Vertex AI Core</h3>
-            <p data-i18n="s1s">Long-context script analysis, structured storyboard JSON synthesis, multimodal frame QA, and educational content generation powered by Google Gemini models.</p>
+            <div class="stack-badge">✨</div>
+            <h3 data-i18n="s1t">Google Gemini & Vertex AI</h3>
+            <p data-i18n="s1s">Powers long-script breakdown, structured storyboard synthesis, multimodal continuity QA, and adaptive kids' learning content.</p>
           </div>
           <div class="stack-card">
-            <div class="stack-icon">◈</div>
-            <h3 data-i18n="s2t">Multi-Agent Orchestration</h3>
-            <p data-i18n="s2s">Specialized director, cinematographer, continuity reviewer, and packaging agents collaborate over shared state with deterministic handoffs.</p>
+            <div class="stack-badge">🤖</div>
+            <h3 data-i18n="s2t">Multi-Agent Workflows</h3>
+            <p data-i18n="s2s">Specialized creative agents collaborate across writing, visual direction, asset checks, and packaging with deterministic handoffs.</p>
           </div>
           <div class="stack-card">
-            <div class="stack-icon">▲</div>
-            <h3 data-i18n="s3t">Interactive Web & 3D</h3>
-            <p data-i18n="s3s">Real-time browser pre-visualization with Three.js / WebGL, lightweight cloud services, and cross-platform delivery for desktop and mobile mini programs.</p>
+            <div class="stack-badge">🌈</div>
+            <h3 data-i18n="s3t">Interactive WebGL & Mini Apps</h3>
+            <p data-i18n="s3s">Expressive Three.js 3D experiences, lightweight desktop creative apps, and production WeChat Mini Programs.</p>
           </div>
         </div>
       </div>
@@ -807,28 +892,28 @@
 
     <section id="about">
       <div class="container">
-        <div class="about-box" id="contact">
+        <div class="about-card">
           <div>
-            <div class="eyebrow" data-i18n="aboutEyebrow">About Nausicaa Studio</div>
-            <h2 data-i18n="aboutHeading">Where Animation Direction Meets AI Engineering</h2>
-            <p style="color: var(--text-secondary); margin-top: 12px;" data-i18n="aboutDesc">
-              Founded in Nanjing by a creator with dual Master's degrees in Animation Art and Psychology, Nanjing Nausicaa Culture Media Co., Ltd. (Nausicaa Studio) builds human-centered AI creative tools and interactive learning software for global creators and families.
+            <span class="sec-kicker" data-i18n="aboutKicker">About Us</span>
+            <h2 data-i18n="aboutTitle">Animation Art × Psychology × AI</h2>
+            <p style="color:var(--ink-soft);margin-top:10px;font-size:15.5px;" data-i18n="aboutDesc">
+              Founded in Nanjing by a creator with dual Master's degrees in Animation Art and Psychology, Nanjing Nausicaa Culture Media Co., Ltd. (Nausicaa Studio) builds expressive, human-centered AI software for storytellers and young learners.
             </p>
           </div>
-          <div class="contact-panel">
-            <div class="contact-row">
-              <small data-i18n="cCompanyLabel">Company</small>
-              <span data-i18n="cCompanyVal">Nanjing Nausicaa Culture Media Co., Ltd.</span>
+          <div class="contact-box">
+            <div class="c-row">
+              <small data-i18n="cCompL">Company</small>
+              <span data-i18n="cCompV">Nanjing Nausicaa Culture Media Co., Ltd.</span>
             </div>
-            <div class="contact-row">
-              <small data-i18n="cEmailLabel">Business & Partnerships</small>
+            <div class="c-row">
+              <small data-i18n="cMailL">Contact & Partnerships</small>
               <a href="mailto:hello@nawusijia.com">hello@nawusijia.com</a>
             </div>
-            <div class="contact-row">
-              <small data-i18n="cWebLabel">Official Website</small>
+            <div class="c-row">
+              <small data-i18n="cWebL">Website</small>
               <a href="https://nawusijia.com">https://nawusijia.com</a>
             </div>
-            <div class="contact-row">
+            <div class="c-row">
               <small>GitHub</small>
               <a href="https://github.com/nawusijia" target="_blank" rel="noopener">github.com/nawusijia</a>
             </div>
@@ -840,7 +925,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <span data-i18n="copyright">© 2026 Nausicaa Studio · Nanjing Nausicaa Culture Media Co., Ltd. All rights reserved.</span>
+      <span data-i18n="copyright">© 2026 Nausicaa Studio · Nanjing Nausicaa Culture Media Co., Ltd.</span>
       <div class="footer-links">
         <a href="mailto:hello@nawusijia.com">hello@nawusijia.com</a>
         <a href="https://github.com/nawusijia" target="_blank" rel="noopener">GitHub</a>
@@ -851,166 +936,155 @@
   <script>
     const i18n = {
       en: {
-        brandSub: "AI Creative & EdTech Lab",
+        brandSub: "AI Creative & EdTech Studio",
         navProducts: "Products",
-        navArch: "AI Stack",
+        navStack: "AI Stack",
         navAbout: "About",
-        navContact: "Contact",
-        navCta: "Get in Touch",
-        heroBadge: "Building AI-Native Production & Learning Software",
-        heroTitle: "AI-Native Tools for Storytelling & Interactive Learning",
-        heroDesc: "Nausicaa Studio builds multi-agent creative workbenches and gamified learning applications — turning fragmented generative AI workflows into reliable, creator-grade products powered by Gemini and Google Cloud.",
-        heroBtn1: "Explore Products",
-        heroBtn2: "GitHub Open Source",
-        m1: "Director Console Pipeline",
-        m2: "MiaoCi Mini Program App",
-        m3: "Gemini & Vertex AI Architecture",
-        p1t: "Asset Library & Continuity",
-        p1s: "Characters, scenes, props & visual anchors",
-        p2t: "Storyboard & Blocking Engine",
-        p2s: "Script breakdown, camera beats & 180° rule check",
-        p3t: "15s Shot Refiner & Long-Take",
-        p3s: "Pacing, motion choreography & spatial consistency",
-        p4t: "Multi-Model Render Orchestration",
-        p4s: "Batch video/image dispatch & version review",
-        prodEyebrow: "Products",
-        prodHeading: "Shipped & In-Production AI Software",
-        prodSub: "We combine animation direction, cognitive psychology, and multi-agent engineering to build practical software for creators and learners.",
-        dcBadge: "Flagship Product · v3.0",
+        navCta: "Say Hello",
+        heroBadge: "Indie AI Studio · Animation × Psychology × Code",
+        heroTitlePre: "Playful",
+        heroTitleHl: "AI-Native",
+        heroTitlePost: "Tools for Creators & Kids",
+        heroDesc: "Nausicaa Studio crafts joyful, creator-grade AI software — from our multi-agent video production workbench to our live gamified learning mini program, powered by Google Gemini and Cloud.",
+        heroBtn1: "Explore Our Products ✨",
+        heroBtn2: "GitHub Open Source ↗",
+        ht1: "🎬 Director Console v3.0",
+        ht2: "🐱 MiaoCi Academy (Live)",
+        ht3: "☁️ Built with Gemini & GCP",
+        roomCap: "Nana's 3D Interactive Studio World",
+        prodKicker: "Our Products",
+        prodTitle: "Made with Love, Shipped with AI",
+        prodSub: "Real software designed from the perspective of an animation director and psychology graduate — practical, expressive, and delightful to use.",
+        dcBadge: "🎬 Flagship Product · v3.0",
         dcTitle: "Nana Director Console",
-        dcDesc: "An end-to-end AI video production workbench that consolidates script decomposition, character/scene asset management, 3D whitebox blocking pre-visualization, storyboard generation, and batch video model orchestration into a single traceable studio pipeline.",
-        dcTag1: "Multi-Agent Storyboarding",
-        dcTag2: "Visual Consistency Lock",
-        dcTag3: "3D Blocking Pre-Vis",
-        dcTag4: "Batch Render Queue",
-        mod1t: "Asset Vault",
-        mod1s: "Unified character sheets, environments, prompts & clip versions.",
-        mod2t: "Storyboard Engine",
-        mod2s: "Structured shot lists, framing geometry & dialogue timing.",
-        mod3t: "15s Shot Refiner",
-        mod3s: "Micro-pacing optimization for camera movement & audio beats.",
-        mod4t: "Review & Handoff",
-        mod4s: "Automated QA checks for continuity, axis crossing & export.",
-        mcBadge: "Live · WeChat Mini Program",
+        dcDesc: "An all-in-one AI video production studio that turns scattered generative tools into a joyful, traceable filmmaking pipeline — covering asset vaults, storyboarding, 3D whitebox blocking pre-visualization, and multi-agent render orchestration.",
+        dcT1: "Multi-Agent Pipeline",
+        dcT2: "Visual Consistency",
+        dcT3: "3D Whitebox Pre-Vis",
+        dcT4: "Batch Video Dispatch",
+        p1t: "Asset Vault",
+        p1s: "Characters, scenes, style guides & clip versions in one clean home.",
+        p2t: "Storyboard & Pre-Vis",
+        p2s: "Script breakdown, shot geometry & automatic 180° axis-crossing checks.",
+        p3t: "Multi-Agent Direction",
+        p3s: "Specialized AI agents coordinate prompts, image/video generation & queues.",
+        p4t: "Review & Delivery",
+        p4s: "Continuity QA, frame review & ready-to-publish project exports.",
+        mcBadge: "✨ Live · WeChat Mini Program",
         mcTitle: "MiaoCi Academy (喵词学社)",
-        mcDesc: "A live AI-assisted interactive learning application for elementary students, uniting English vocabulary, Chinese characters, and Pinyin mastery with an engaging cat-collection and tower-climb game loop designed around child psychology.",
-        mcTag1: "WeChat Mini Program",
-        mcTag2: "English + Chinese + Pinyin",
-        mcTag3: "Gamified Retention",
-        osBadge: "Open Source · Web Tools",
-        osTitle: "Nana Whitebox & Creator Tools",
-        osDesc: "Browser-based pre-visualization utilities for AI filmmakers — including spatial staging calculation, automatic 180-degree axis-crossing detection, dialogue duration estimation, and motion graphics presets published openly on GitHub.",
-        archEyebrow: "Technology",
-        archHeading: "Powered by Multimodal AI & Cloud Infrastructure",
-        archSub: "Our core products are engineered around structured LLM reasoning, multimodal generation, and deterministic creative workflows.",
-        s1t: "Gemini & Vertex AI Core",
-        s1s: "Long-context script analysis, structured storyboard JSON synthesis, multimodal frame QA, and educational content generation powered by Google Gemini models.",
-        s2t: "Multi-Agent Orchestration",
-        s2s: "Specialized director, cinematographer, continuity reviewer, and packaging agents collaborate over shared state with deterministic handoffs.",
-        s3t: "Interactive Web & 3D",
-        s3s: "Real-time browser pre-visualization with Three.js / WebGL, lightweight cloud services, and cross-platform delivery for desktop and mobile mini programs.",
-        aboutEyebrow: "About Nausicaa Studio",
-        aboutHeading: "Where Animation Direction Meets AI Engineering",
-        aboutDesc: "Founded in Nanjing by a creator with dual Master's degrees in Animation Art and Psychology, Nanjing Nausicaa Culture Media Co., Ltd. (Nausicaa Studio) builds human-centered AI creative tools and interactive learning software for global creators and families.",
-        cCompanyLabel: "Company",
-        cCompanyVal: "Nanjing Nausicaa Culture Media Co., Ltd.",
-        cEmailLabel: "Business & Partnerships",
-        cWebLabel: "Official Website",
-        copyright: "© 2026 Nausicaa Studio · Nanjing Nausicaa Culture Media Co., Ltd. All rights reserved."
+        mcSub: "Gamified AI Language Learning for Kids",
+        mcDesc: "A live WeChat Mini Program helping elementary learners master English vocabulary, Chinese characters, and Pinyin through an adorable cat-collection, dress-up, and tower-climb adventure rooted in child motivation psychology.",
+        mcT1: "English + Hanzi + Pinyin",
+        mcT2: "Cat Collection & Dress-Up",
+        mcT3: "Smart Review Book",
+        qrTitle: "WeChat Mini Program",
+        qrDesc: "Search \"喵词学社\" in WeChat to play & learn with cute cats!",
+        osBadge: "🛠 Open Source",
+        osTitle: "Nana Whitebox Pre-Vis",
+        osDesc: "An open-source web tool for AI filmmakers that computes character staging (left/right screen geography), flags 180° axis-crossing errors, and estimates dialogue duration before rendering.",
+        labBadge: "🎨 Creative Packaging",
+        labTitle: "AI Video & Motion Lab",
+        labDesc: "Reusable motion graphics systems, 50+ visual style templates, and open creative workflows published on GitHub for independent video creators and AI storytellers.",
+        stackKicker: "AI & Cloud Stack",
+        stackTitle: "Cute Outside, Serious AI Inside",
+        stackSub: "Every product is backed by multimodal reasoning, structured agent pipelines, and cloud-native scalability.",
+        s1t: "Google Gemini & Vertex AI",
+        s1s: "Powers long-script breakdown, structured storyboard synthesis, multimodal continuity QA, and adaptive kids' learning content.",
+        s2t: "Multi-Agent Workflows",
+        s2s: "Specialized creative agents collaborate across writing, visual direction, asset checks, and packaging with deterministic handoffs.",
+        s3t: "Interactive WebGL & Mini Apps",
+        s3s: "Expressive Three.js 3D experiences, lightweight desktop creative apps, and production WeChat Mini Programs.",
+        aboutKicker: "About Us",
+        aboutTitle: "Animation Art × Psychology × AI",
+        aboutDesc: "Founded in Nanjing by a creator with dual Master's degrees in Animation Art and Psychology, Nanjing Nausicaa Culture Media Co., Ltd. (Nausicaa Studio) builds expressive, human-centered AI software for storytellers and young learners.",
+        cCompL: "Company",
+        cCompV: "Nanjing Nausicaa Culture Media Co., Ltd.",
+        cMailL: "Contact & Partnerships",
+        cWebL: "Website",
+        copyright: "© 2026 Nausicaa Studio · Nanjing Nausicaa Culture Media Co., Ltd."
       },
       zh: {
-        brandSub: "AI 创作与互动教育实验室",
+        brandSub: "AI 创作与可爱互动实验室",
         navProducts: "核心产品",
-        navArch: "技术架构",
+        navStack: "AI 架构",
         navAbout: "关于我们",
-        navContact: "联系我们",
         navCta: "联系合作",
-        heroBadge: "打造 AI 原生视频创作与互动学习产品",
-        heroTitle: "面向下一代叙事与学习的 AI 原生软件",
-        heroDesc: "娜乌斯嘉工作室（Nausicaa Studio）专注研发多 Agent 视频导演工作台与游戏化互动学习应用，基于 Gemini 与 Google Cloud，将零散的生成式 AI 工具整合为稳定可追踪的生产级产品。",
-        heroBtn1: "探索产品",
-        heroBtn2: "GitHub 开源项目",
-        m1: "全能导演台生产管线",
-        m2: "喵词学社小程序已上线",
-        m3: "Gemini 与 Vertex AI 驱动",
-        p1t: "资料馆与视觉一致性",
-        p1s: "角色、场景、道具设定与成片版本归档",
-        p2t: "分镜与站位预演引擎",
-        p2s: "剧本拆解、镜头节拍与 180° 越轴自动检查",
-        p3t: "15s 精修与长镜头调度",
-        p3s: "运镜节奏编排、动作结构与时空一致性",
-        p4t: "多模型渲染任务编排",
-        p4s: "批量图/视频生成调度与审片交付",
-        prodEyebrow: "核心产品",
-        prodHeading: "已上线与持续演进的 AI 软件矩阵",
-        prodSub: "融合动画导演思维、认知心理学与多 Agent 工程能力，为创作者和学习者打造真正好用的软件。",
-        dcBadge: "旗舰产品 · 3.0",
+        heroBadge: "独立 AI 工作室 · 动画 × 心理学 × 代码",
+        heroTitlePre: "既可爱又好用的",
+        heroTitleHl: "AI 原生",
+        heroTitlePost: "创作与学习产品",
+        heroDesc: "娜乌斯嘉工作室（Nausicaa Studio）专注打造有温度的 AI 软件——从多 Agent 视频导演工作台到已上线的少儿游戏化学习小程序，基于 Google Gemini 与 Cloud 构建。",
+        heroBtn1: "看看我们的产品 ✨",
+        heroBtn2: "GitHub 开源项目 ↗",
+        ht1: "🎬 全能导演台 3.0",
+        ht2: "🐱 喵词学社（已上线）",
+        ht3: "☁️ Gemini & Google Cloud 驱动",
+        roomCap: "娜娜酱的 3D 互动工作室",
+        prodKicker: "核心产品",
+        prodTitle: "用热爱设计，用 AI 落地",
+        prodSub: "融合动画导演审美与心理学洞察，把硬核 AI 能力做成顺手又治愈的产品。",
+        dcBadge: "🎬 旗舰产品 · 3.0",
         dcTitle: "娜娜全能导演台（Nana Director Console）",
-        dcDesc: "端到端 AI 视频生产工作台，将剧本拆分、角色场景资产管理、3D 白膜站位预演、分镜生成与多模型批量渲染收进同一条可追踪的工业化流水线。",
-        dcTag1: "多 Agent 分镜编排",
-        dcTag2: "视觉一致性锁定",
-        dcTag3: "3D 白膜站位预演",
-        dcTag4: "批量渲染队列",
-        mod1t: "资产资料馆",
-        mod1s: "统一管理角色设定、场景参考、提示词与成片版本。",
-        mod2t: "分镜引擎",
-        mod2s: "结构化镜头表、构图关系与台词时长测算。",
-        mod3t: "15s 镜头精修",
-        mod3s: "精细化调整运镜节奏、动作衔接与声音节拍。",
-        mod4t: "审片与交付",
-        mod4s: "自动化连贯性检查、越轴校验与成片导出。",
-        mcBadge: "已上线 · 微信小程序",
+        dcDesc: "一站式 AI 视频创作工作台，把零散的生成式工具收进清晰顺滑的制片流水线——涵盖资产资料馆、分镜与 3D 白膜站位预演、以及多 Agent 批量渲染编排。",
+        dcT1: "多 Agent 协同管线",
+        dcT2: "视觉一致性锁定",
+        dcT3: "3D 白膜站位预演",
+        dcT4: "批量视频任务调度",
+        p1t: "资产资料馆",
+        p1s: "角色设定、场景参考、提示词与成片版本统一归档管理。",
+        p2t: "分镜与白膜预演",
+        p2s: "剧本拆解、镜头站位几何与 180° 越轴自动检查。",
+        p3t: "多 Agent 导演编排",
+        p3s: "专业 AI Agent 协同拆解提示词、调度图/视频生成队列。",
+        p4t: "审片与成片交付",
+        p4s: "连贯性质检、逐帧审阅与一键导出交付。",
+        mcBadge: "✨ 已上线 · 微信小程序",
         mcTitle: "喵词学社（MiaoCi Academy）",
-        mcDesc: "已正式上线的少儿 AI 互动学习小程序，将小学英语单词、汉字与拼音练习融入养猫收集与爬塔战斗机制，结合儿童心理学设计高留存学习体验。",
-        mcTag1: "微信小程序已上线",
-        mcTag2: "英语 + 汉字 + 拼音",
-        mcTag3: "游戏化学习激励",
-        osBadge: "开源工具 · Web",
-        osTitle: "娜娜白膜与创作者开源工具",
-        osDesc: "面向 AI 视频创作者的轻量网页工具集，涵盖 3D 站位预演、自动越轴检查、台词时长计算与动态图形包装模板，已在 GitHub 开源。",
-        archEyebrow: "技术架构",
-        archHeading: "基于多模态 AI 与云端基础设施构建",
-        archSub: "核心产品围绕结构化大模型推理、多模态生成与确定性创作工作流打造。",
-        s1t: "Gemini 与 Vertex AI 核心",
-        s1s: "依托 Google Gemini 模型实现长剧本拆解、结构化分镜合成、多模态画面质检与自适应学习内容生成。",
-        s2t: "多 Agent 协同编排",
-        s2s: "导演、摄影、连贯性审片与包装等专业 Agent 基于共享状态确定性协作。",
-        s3t: "交互式 Web 与 3D",
-        s3s: "基于 Three.js / WebGL 实现实时浏览器预演，结合轻量云服务覆盖桌面端与微信小程序。",
-        aboutEyebrow: "关于工作室",
-        aboutHeading: "动画导演美学与 AI 工程的交叉点",
-        aboutDesc: "南京娜乌斯嘉文化传媒有限公司（Nausicaa Studio）创立于南京，由拥有动画艺术与心理学双硕士背景的独立创作者主理，致力于打造以人为本的 AI 创作软件与互动学习产品。",
-        cCompanyLabel: "公司主体",
-        cCompanyVal: "南京娜乌斯嘉文化传媒有限公司",
-        cEmailLabel: "商务与合作",
-        cWebLabel: "官方网站",
-        copyright: "© 2026 Nausicaa Studio · 南京娜乌斯嘉文化传媒有限公司 版权所有"
+        mcSub: "少儿游戏化 AI 语言学习小程序",
+        mcDesc: "已正式上线的微信小程序，把小学英语单词、汉字与拼音练习融入萌猫收集、换装与爬塔闯关体验，结合儿童激励心理学让孩子主动爱上学词。",
+        mcT1: "英语 + 汉字 + 拼音",
+        mcT2: "养猫收集与换装",
+        mcT3: "智能错题本复习",
+        qrTitle: "微信小程序已上线",
+        qrDesc: "微信搜「喵词学社」，和小橘猫一起背单词闯关！",
+        osBadge: "🛠 开源工具",
+        osTitle: "娜娜白膜 · 站位预演",
+        osDesc: "面向 AI 视频创作者的开源网页工具，自动计算人物左右站位、检查 180° 越轴问题并测算台词时长，让分镜开拍前就心中有数。",
+        labBadge: "🎨 动态视觉实验室",
+        labTitle: "AI 视频包装与动效库",
+        labDesc: "50+ 动态图形风格与开源 AI 视频包装工作流，已在 GitHub 公开分享给独立创作者社区。",
+        stackKicker: "AI 与云端技术",
+        stackTitle: "外表软萌，内核硬核",
+        stackSub: "每个产品的背后，都是多模态大模型推理、确定性 Agent 管线与云原生架构。",
+        s1t: "Google Gemini & Vertex AI",
+        s1s: "驱动长剧本拆解、结构化分镜合成、多模态审片质检与自适应少儿学习内容生成。",
+        s2t: "多 Agent 协同工作流",
+        s2s: "编剧、分镜、资产校验与包装 Agent 分工明确、状态共享，稳定交付。",
+        s3t: "3D WebGL 与跨端小程序",
+        s3s: "灵动的 Three.js 3D 互动体验、轻量桌面创作端与已上线的微信小程序矩阵。",
+        aboutKicker: "关于我们",
+        aboutTitle: "动画艺术 × 心理学 × AI 工程",
+        aboutDesc: "南京娜乌斯嘉文化传媒有限公司（Nausicaa Studio）创立于南京，由拥有动画艺术与心理学双硕士背景的创作者主理，专注为全球创作者与亲子家庭打造有温度的 AI 软件。",
+        cCompL: "公司主体",
+        cCompV: "南京娜乌斯嘉文化传媒有限公司",
+        cMailL: "商务与合作",
+        cWebL: "官方网站",
+        copyright: "© 2026 Nausicaa Studio · 南京娜乌斯嘉文化传媒有限公司"
       }
     };
 
-    let currentLang = "en";
-    const toggleBtn = document.getElementById("langToggle");
-
-    function applyLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-      toggleBtn.textContent = lang === "en" ? "中文" : "EN";
+    let lang = "en";
+    const btn = document.getElementById("langToggle");
+    function setLang(next) {
+      lang = next;
+      document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
+      btn.textContent = next === "en" ? "中文" : "EN";
       document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+        const k = el.getAttribute("data-i18n");
+        if (i18n[next][k]) el.textContent = i18n[next][k];
       });
     }
-
-    toggleBtn.addEventListener("click", () => {
-      applyLang(currentLang === "en" ? "zh" : "en");
-    });
-
-    document.querySelectorAll(".pipe-item").forEach((item) => {
-      item.addEventListener("click", () => {
-        document.querySelectorAll(".pipe-item").forEach((x) => x.classList.remove("active"));
-        item.classList.add("active");
-      });
-    });
+    btn.addEventListener("click", () => setLang(lang === "en" ? "zh" : "en"));
   </script>
 </body>
 </html>
