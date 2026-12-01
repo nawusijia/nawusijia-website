@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>濞滃閰辩殑宸ヤ綔瀹?/title>
+  <title>娜娜酱的工作室</title>
   <style>
     :root {
       --pink: #ff2e88;
@@ -16,7 +16,7 @@
     #app { position: fixed; inset: 0; }
     canvas { display: block; touch-action: none; }
 
-    /* ---------- 鍔犺浇灞?---------- */
+    /* ---------- 加载屏 ---------- */
     #loader {
       position: fixed; inset: 0; z-index: 50;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -41,7 +41,7 @@
     }
     @keyframes slide { from { transform: translateX(-100%);} to { transform: translateX(250%);} }
 
-    /* ---------- 寮曞鎻愮ず ---------- */
+    /* ---------- 引导提示 ---------- */
     #hint {
       position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
       z-index: 15; padding: 10px 22px;
@@ -57,7 +57,7 @@
     #hint.hide { opacity: 0; }
     @keyframes breathe { 50% { box-shadow: 0 0 28px rgba(62,198,255,.6); border-color: var(--blue);} }
 
-    /* ---------- P5 椋庤繍闀滃瓧骞?---------- */
+    /* ---------- P5 风运镜字幕 ---------- */
     #caption {
       position: fixed; left: 5%; bottom: 15%; z-index: 25;
       pointer-events: none; opacity: 0;
@@ -69,7 +69,7 @@
       to { opacity: 0; transform: translateX(-60px) skew(-8deg) scale(.85); }
     }
 
-    /* ---------- 浣滃搧灏侀潰婊戝姩鏉★紙鎮┖寰幆 + 3D 鍊炬枩锛?---------- */
+    /* ---------- 作品封面滑动条（悬空循环 + 3D 倾斜） ---------- */
     #covers {
       position: fixed; left: 0; right: 0; bottom: 31%; z-index: 24;
       overflow: hidden; pointer-events: none;
@@ -115,7 +115,7 @@
       transform: skew(-10deg) rotate(-2deg);
       clip-path: polygon(2% 20%, 100% 0, 98% 82%, 0 100%);
     }
-    #caption .cap-sub::before { content: "鉁?"; }
+    #caption .cap-sub::before { content: "✦ "; }
     @keyframes cap-in {
       0% { transform: translateX(-60px) skew(-6deg) scale(.7); opacity: 0; }
       100% { transform: none; opacity: 1; }
@@ -123,7 +123,7 @@
     #caption .cap-main,
     #caption .cap-sub { text-shadow: none; }
 
-    /* ---------- 璺宠繃寮€鍦?---------- */
+    /* ---------- 跳过开场 ---------- */
     #skip-intro {
       position: fixed; right: 22px; bottom: 22px; z-index: 26;
       padding: 8px 18px;
@@ -135,7 +135,7 @@
     #skip-intro:hover { color: var(--pink); border-color: var(--pink); }
     #skip-intro.hide { display: none; }
 
-    /* ---------- 椤舵爮 UI ---------- */
+    /* ---------- 顶栏 UI ---------- */
     #topbar {
       position: fixed; top: 18px; left: 22px; right: 22px; z-index: 22;
       display: flex; justify-content: space-between; align-items: flex-start;
@@ -159,7 +159,7 @@
       display: block; font-size: 10px; font-weight: 700;
       color: var(--blue); letter-spacing: 4px; margin-top: 2px;
     }
-    .logo::before { content: "馃挆 "; }
+    .logo::before { content: "💗 "; }
     #topbar nav { display: flex; gap: 10px; }
     #topbar nav button {
       background: rgba(15,11,20,.85); color: rgba(255,247,251,.9);
@@ -174,7 +174,7 @@
       background: var(--pink); color: #0f0b14; border-color: var(--pink);
     }
 
-    /* ---------- 鐗╀欢杩蜂綘鏍囩锛堝ぇ瀛楀箷娴撶缉甯搁┗锛?---------- */
+    /* ---------- 物件迷你标签（大字幕浓缩常驻） ---------- */
     .mini-label {
       position: fixed; z-index: 18;
       transform: translate(-50%, -130%) skew(-8deg) rotate(-1.5deg);
@@ -192,7 +192,7 @@
     body.ready .mini-label { opacity: 1; }
     @keyframes label-bob { 50% { margin-top: -6px; } }
 
-    /* ---------- 婕敾椋庡脊绐?---------- */
+    /* ---------- 漫画风弹窗 ---------- */
     #panel-mask {
       position: fixed; inset: 0; z-index: 30;
       background: rgba(11,7,16,.55);
@@ -256,24 +256,24 @@
   <div id="app"></div>
 
   <div id="loader">
-    <div class="title">濞滃閰辩殑宸ヤ綔瀹?/div>
+    <div class="title">娜娜酱的工作室</div>
     <div class="bar"><i></i></div>
   </div>
 
   <div id="topbar">
-    <div class="logo">濞滃閰辩殑宸ヤ綔瀹?small>NANA'S STUDIO</small></div>
+    <div class="logo">娜娜酱的工作室<small>NANA'S STUDIO</small></div>
     <nav>
-      <button data-fly="0">浣滃搧闆?/button>
-      <button data-fly="1">娓镐箰鍥?/button>
-      <button data-fly="2">鍟嗕笟鍚堜綔</button>
+      <button data-fly="0">作品集</button>
+      <button data-fly="1">游乐园</button>
+      <button data-fly="2">商业合作</button>
     </nav>
   </div>
 
-  <div class="mini-label" data-fly="0">浣滃搧闆?/div>
-  <div class="mini-label" data-fly="1">娓镐箰鍥?/div>
-  <div class="mini-label" data-fly="2">鍟嗕笟鍚堜綔</div>
+  <div class="mini-label" data-fly="0">作品集</div>
+  <div class="mini-label" data-fly="1">游乐园</div>
+  <div class="mini-label" data-fly="2">商业合作</div>
 
-  <div id="hint">馃柋锔?鎷栨嫿鐜粫 路 婊氳疆缂╂斁 路 鐐瑰嚮鍙戝厜鐨勭墿浠?/div>
+  <div id="hint">🖱️ 拖拽环绕 · 滚轮缩放 · 点击发光的物件</div>
   <div id="caption"><span class="cap-main"></span><br /><span class="cap-sub"></span></div>
   <div id="covers">
     <div class="track">
@@ -295,11 +295,11 @@
       </div>
     </div>
   </div>
-  <button id="skip-intro">璺宠繃寮€鍦?鈫?/button>
+  <button id="skip-intro">跳过开场 →</button>
 
   <div id="panel-mask">
     <div id="panel">
-      <button id="panel-close">脳</button>
+      <button id="panel-close">×</button>
       <h2 id="panel-title"></h2>
       <span class="sub" id="panel-sub"></span>
       <div class="body" id="panel-body"></div>
