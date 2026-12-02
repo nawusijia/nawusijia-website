@@ -532,18 +532,18 @@
     }
     .mc-visuals {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
       align-items: stretch;
     }
     .phone-shot {
-      border-radius: 20px;
+      border-radius: 18px;
       border: 2.5px solid var(--border);
       overflow: hidden;
       background: var(--pink-soft);
       box-shadow: 4px 4px 0 var(--border);
       aspect-ratio: 9 / 15;
-      max-height: 280px;
+      max-height: 250px;
       margin: 0 auto;
       width: 100%;
     }
@@ -555,34 +555,96 @@
       display: block;
     }
     .qr-box {
-      border-radius: 20px;
+      border-radius: 18px;
       border: 2.5px dashed rgba(36, 25, 53, 0.35);
       background: linear-gradient(160deg, var(--butter-soft), #fff);
-      padding: 18px 14px;
+      padding: 14px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 10px;
+      gap: 8px;
     }
     .qr-box img {
-      width: 148px;
-      height: 148px;
-      border-radius: 20px;
+      width: 120px;
+      height: 120px;
+      border-radius: 16px;
       border: 2px solid var(--border);
-      padding: 6px;
+      padding: 5px;
       object-fit: contain;
       background: #fff;
     }
     .qr-box strong {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink);
     }
     .qr-box small {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-soft);
-      line-height: 1.4;
+      line-height: 1.35;
+    }
+    .stage-pill {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--butter-soft);
+      border: 1.8px solid var(--border);
+      color: var(--ink);
+    }
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .founder-card {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 4px 4px 0 var(--border);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .founder-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      border: 2.5px solid var(--border);
+      box-shadow: 3px 3px 0 var(--pink);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--pink-soft);
+    }
+    .founder-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .founder-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .founder-links a {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1.8px solid var(--border);
+    }
+    .founder-links a:hover {
+      background: var(--pink);
+      color: #fff;
     }
 
     /* Two-column lower cards */
@@ -692,7 +754,7 @@
 
     @media (max-width: 920px) {
       nav { display: none; }
-      .hero-grid, .dc-grid, .mc-grid, .two-col, .stack-grid, .about-card {
+      .hero-grid, .biz-grid, .dc-grid, .mc-grid, .two-col, .stack-grid, .about-card {
         grid-template-columns: 1fr;
       }
       .room-frame { transform: none; }
@@ -719,9 +781,10 @@
         </div>
       </a>
       <nav>
+        <a href="#business" data-i18n="navBiz">Business</a>
         <a href="#products" data-i18n="navProducts">Products</a>
         <a href="#stack" data-i18n="navStack">AI Stack</a>
-        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#team" data-i18n="navTeam">Team</a>
       </nav>
       <div class="nav-actions">
         <button class="pill-btn lang-btn" id="langToggle">中文</button>
@@ -775,6 +838,33 @@
       </div>
     </section>
 
+    <section id="business">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker" data-i18n="bizKicker">Business Overview</span>
+          <h2 data-i18n="bizTitle">What We Build &amp; Who We Serve</h2>
+          <p data-i18n="bizSub">Nanjing Nausicaa Culture Media Co., Ltd. (Nausicaa Studio) is an independent AI software studio building creator production tools and gamified learning products powered by Google Cloud and Gemini.</p>
+        </div>
+        <div class="biz-grid">
+          <div class="stack-card">
+            <div class="stack-badge">🎯</div>
+            <h3 data-i18n="b1t">Problem We Solve</h3>
+            <p data-i18n="b1s">AI video creators struggle with fragmented prompts, character drift, and 180° axis-crossing errors across tools; meanwhile, elementary students lose motivation with repetitive rote memorization apps.</p>
+          </div>
+          <div class="stack-card">
+            <div class="stack-badge">👩‍🎨</div>
+            <h3 data-i18n="b2t">Target Audience</h3>
+            <p data-i18n="b2s">Independent animators, AI short-film directors, and small creative studios using Nana Director Console — plus children aged 6–12 and parents using our live MiaoCi Academy WeChat Mini Program.</p>
+          </div>
+          <div class="stack-card">
+            <div class="stack-badge">🌍</div>
+            <h3 data-i18n="b3t">Industry Context</h3>
+            <p data-i18n="b3s">Generative media and AI EdTech are shifting from one-off demos to reliable production workflows and high-retention daily apps. We bridge animation direction, psychology, and multimodal AI engineering.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="products">
       <div class="container">
         <div class="sec-head">
@@ -787,7 +877,10 @@
           <!-- Product 1: Director Console 3.0 -->
           <article class="pop-card dc-grid">
             <div>
-              <span class="chip chip-lav" data-i18n="dcBadge">🎬 Flagship Product · v3.0</span>
+              <div>
+                <span class="chip chip-lav" data-i18n="dcBadge">🎬 Flagship Product · v3.0</span>
+                <span class="stage-pill" data-i18n="dcStage">Stage: Beta</span>
+              </div>
               <h3 data-i18n="dcTitle">Nana Director Console</h3>
               <p data-i18n="dcDesc">
                 An all-in-one AI video production studio that turns scattered generative tools into a joyful, traceable filmmaking pipeline — covering asset vaults, storyboarding, 3D whitebox blocking pre-visualization, and multi-agent render orchestration.
@@ -826,7 +919,10 @@
           <!-- Product 2: MiaoCi Academy -->
           <article class="pop-card mc-grid">
             <div>
-              <span class="chip chip-mint" data-i18n="mcBadge">✨ Live · WeChat Mini Program</span>
+              <div>
+                <span class="chip chip-mint" data-i18n="mcBadge">✨ Live · WeChat Mini Program</span>
+                <span class="stage-pill" data-i18n="mcStage">Stage: Production (Live)</span>
+              </div>
               <div class="mc-header">
                 <div class="mc-icon">
                   <img src="assets/miaoci-icon.png" alt="MiaoCi Academy App Icon" />
@@ -848,12 +944,15 @@
 
             <div class="mc-visuals">
               <div class="phone-shot">
-                <img src="assets/miaoci-home.png" alt="MiaoCi Academy Mini Program Screenshot" />
+                <img src="assets/miaoci-home.png" alt="MiaoCi Academy Home Screen" />
+              </div>
+              <div class="phone-shot">
+                <img src="assets/miaoci-battle.png" alt="MiaoCi Academy Quiz Battle Screen" />
               </div>
               <div class="qr-box">
                 <img src="assets/miaoci-qr.jpg" alt="MiaoCi WeChat Mini Program QR Code" />
                 <strong data-i18n="qrTitle">Scan in WeChat</strong>
-                <small data-i18n="qrDesc">Scan the QR code to play & learn with MiaoCi Academy!</small>
+                <small data-i18n="qrDesc">Scan the QR code to play &amp; learn with MiaoCi Academy!</small>
               </div>
             </div>
           </article>
@@ -920,15 +1019,29 @@
       </div>
     </section>
 
-    <section id="about">
+    <section id="team">
       <div class="container">
         <div class="about-card">
           <div>
-            <span class="sec-kicker" data-i18n="aboutKicker">About Us</span>
+            <span class="sec-kicker" data-i18n="aboutKicker">Founder &amp; Team</span>
             <h2 data-i18n="aboutTitle">Animation Art × Psychology × AI</h2>
-            <p style="color:var(--ink-soft);margin-top:10px;font-size:15.5px;" data-i18n="aboutDesc">
-              Founded in Nanjing by a creator with dual Master's degrees in Animation Art and Psychology, Nanjing Nausicaa Culture Media Co., Ltd. (Nausicaa Studio) builds expressive, human-centered AI software for storytellers and young learners.
-            </p>
+            <div class="founder-card" style="margin-top:16px;">
+              <div class="founder-avatar">
+                <img src="assets/miaoci-icon.png" alt="Yeyan Tang - Founder & CEO" />
+              </div>
+              <div>
+                <h3 style="margin:0 0 2px;font-size:20px;" data-i18n="founderName">Yeyan Tang (Nausicaa)</h3>
+                <div style="font-size:13px;font-weight:800;color:var(--pink);margin-bottom:8px;" data-i18n="founderRole">Founder &amp; CEO · Product Architect</div>
+                <p style="color:var(--ink-soft);font-size:14px;line-height:1.6;" data-i18n="founderBio">
+                  Dual Master's degrees in Animation Art and Psychology. Independent AI product founder and digital creator leading product architecture, animation workflow design, and multi-agent engineering. Shipped MiaoCi Academy (live WeChat Mini Program), Nana Director Console v3.0, and open-source pre-visualization tools for AI filmmakers.
+                </p>
+                <div class="founder-links">
+                  <a href="https://github.com/nawusijia" target="_blank" rel="noopener">GitHub ↗</a>
+                  <a href="https://www.youtube.com/@nwsj/videos" target="_blank" rel="noopener">YouTube ↗</a>
+                  <a href="mailto:hello@nawusijia.com">hello@nawusijia.com</a>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="contact-box">
             <div class="c-row">
@@ -971,10 +1084,25 @@
     const i18n = {
       en: {
         brandSub: "AI Creative & EdTech Studio",
+        navBiz: "Business",
         navProducts: "Products",
         navStack: "AI Stack",
-        navAbout: "About",
+        navTeam: "Team",
         navCta: "Say Hello",
+        bizKicker: "Business Overview",
+        bizTitle: "What We Build & Who We Serve",
+        bizSub: "Nanjing Nausicaa Culture Media Co., Ltd. (Nausicaa Studio) is an independent AI software studio building creator production tools and gamified learning products powered by Google Cloud and Gemini.",
+        b1t: "Problem We Solve",
+        b1s: "AI video creators struggle with fragmented prompts, character drift, and 180° axis-crossing errors across tools; meanwhile, elementary students lose motivation with repetitive rote memorization apps.",
+        b2t: "Target Audience",
+        b2s: "Independent animators, AI short-film directors, and small creative studios using Nana Director Console — plus children aged 6–12 and parents using our live MiaoCi Academy WeChat Mini Program.",
+        b3t: "Industry Context",
+        b3s: "Generative media and AI EdTech are shifting from one-off demos to reliable production workflows and high-retention daily apps. We bridge animation direction, psychology, and multimodal AI engineering.",
+        dcStage: "Stage: Beta",
+        mcStage: "Stage: Production (Live)",
+        founderName: "Yeyan Tang (Nausicaa)",
+        founderRole: "Founder & CEO · Product Architect",
+        founderBio: "Dual Master's degrees in Animation Art and Psychology. Independent AI product founder and digital creator leading product architecture, animation workflow design, and multi-agent engineering. Shipped MiaoCi Academy (live WeChat Mini Program), Nana Director Console v3.0, and open-source pre-visualization tools for AI filmmakers.",
         heroBadge: "Indie AI Studio · Animation × Psychology × Code",
         heroTitlePre: "Playful",
         heroTitleHl: "AI-Native",
@@ -1042,10 +1170,25 @@
       },
       zh: {
         brandSub: "AI 创作与可爱互动实验室",
+        navBiz: "业务概述",
         navProducts: "核心产品",
         navStack: "AI 架构",
-        navAbout: "关于我们",
+        navTeam: "项目团队",
         navCta: "联系合作",
+        bizKicker: "业务概述",
+        bizTitle: "我们解决什么问题，服务谁",
+        bizSub: "南京娜乌斯嘉文化传媒有限公司（Nausicaa Studio）是一家独立 AI 软件工作室，依托 Google Cloud 与 Gemini 打造创作者视频制片工具与少儿游戏化学习应用。",
+        b1t: "解决的核心痛点",
+        b1s: "AI 视频创作者长期受困于工具割裂、角色形象跑偏与分镜越轴；与此同时，小学生面对传统机械刷题背词工具极易失去兴趣。",
+        b2t: "目标受众",
+        b2s: "使用「娜娜全能导演台」的独立动画人、AI 短片导演与小型内容工作室，以及使用已上线小程序「喵词学社」的 6–12 岁小学生与家长群体。",
+        b3t: "行业背景",
+        b3s: "生成式视频与 AI 教育正从概念演示迈向工业化工作流与高留存日常产品。我们以动画导演方法论 + 儿童心理学 + 多模态 AI 工程填补这一体验空白。",
+        dcStage: "开发阶段：Beta 版",
+        mcStage: "开发阶段：正式版（已上线）",
+        founderName: "唐晔妍（Nausicaa）",
+        founderRole: "创始人 & CEO · 产品架构主理人",
+        founderBio: "拥有动画艺术与心理学双硕士学位，独立 AI 产品创始人与资深数字创作者，主导产品架构、动画制片工作流设计与多 Agent 工程落地。已主导交付上线微信小程序「喵词学社」、旗舰视频工作台「娜娜全能导演台 3.0」以及多款开源 AI 影视预演工具。",
         heroBadge: "独立 AI 工作室 · 动画 × 心理学 × 代码",
         heroTitlePre: "既可爱又好用的",
         heroTitleHl: "AI 原生",
