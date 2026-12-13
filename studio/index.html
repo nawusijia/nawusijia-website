@@ -249,8 +249,43 @@
       transition: transform .1s;
     }
     #panel-close:hover { transform: rotate(90deg) scale(1.1); background: var(--blue); }
+    body.tour .mini-label, body.tour #hint { visibility:hidden; pointer-events:none; }
+    #covers {bottom: 3%; left:48%; right:0; mask-image:linear-gradient(to right,transparent,black 12%);}
+    #covers .card { width:min(12vh,9vw); }
+    #caption{bottom:6%}
+    #caption .cap-main {font-size:clamp(23px,3.5vw,44px)}
+    #skip-intro {right:22px;bottom:23%;background:#251832dc;color:white}
+    #hint{font-size:12px;bottom:14px;letter-spacing:.5px}
+    @media(max-width:760px) {
+      #topbar {inset:16px 5px auto;flex-direction:column;align-items:center;gap:13px;}
+      #topbar nav {gap:6px}
+      #topbar nav button{font-size:13px;letter-spacing:1px;padding:10px 14px;}
+      #caption{bottom:12%}
+      #caption .cap-sub{font-size:11px}
+      #covers{left:0;bottom:1%}
+      #covers .card{width:6.8vh}
+      #skip-intro{bottom:24%;right:12px}
+      #hint{font-size:11px;padding:9px 13px;bottom:12%}
+      .mini-label{font-size:10px;padding:6px 9px;letter-spacing:1px}
+    }
+    @media(max-height:520px){.logo{font-size:14px}#topbar{top:6px;flex-direction:row}#hint{display:none}.mini-label{font-size:10px;padding:6px}}
+    #home { border-width:0 0 0 7px;cursor:pointer; }
+    #pin {position:fixed;z-index:26;right:18px;top:76px;padding:9px 15px;border:2px solid #ff91ba;border-radius:22px;font-weight:700;background:#27142fdf;color:#fff;cursor:pointer}
+    #panel .body{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    #panel .body img{width:100%;border:2px solid #24192b;border-radius:6px}
+    @media(max-width:760px) {
+      body.tour #topbar{top:10px;flex-direction:row;align-items:center;justify-content:center;gap:6px}
+      body.tour #home{font-size:0;padding:9px;border-width:0 0 0 4px}
+      body.tour #home small{display:none}
+      body.tour #home::before{content:"全景";font:800 13px sans-serif;letter-spacing:1px}
+      body.tour #topbar nav button{font-size:12px;padding:10px clamp(6px,2.5vw,13px)}
+      #pin,#skip-intro{top:auto;bottom:12%;right:9px;padding:9px 10px;font-size:12px;letter-spacing:0}
+      #caption{left:3%}
+      #caption .cap-main{font-size:clamp(17px,5vw,24px);padding:9px 13px;letter-spacing:1px}
+      #caption .cap-sub{letter-spacing:2px}
+    }
   </style>
-  <script type="module" crossorigin src="./assets/index-lD8_10T7.js"></script>
+  <script type="module" crossorigin src="./assets/index-CnjwKN9j.js"></script>
 </head>
 <body>
   <div id="app"></div>
@@ -261,7 +296,7 @@
   </div>
 
   <div id="topbar">
-    <div class="logo">娜娜酱的工作室<small>NANA'S STUDIO</small></div>
+    <button class="logo" id="home" aria-label="回到全景">娜娜酱的工作室<small>NANA'S STUDIO</small></button>
     <nav>
       <button data-fly="0">作品集</button>
       <button data-fly="1">游乐园</button>
@@ -273,7 +308,7 @@
   <div class="mini-label" data-fly="1">游乐园</div>
   <div class="mini-label" data-fly="2">商业合作</div>
 
-  <div id="hint">🖱️ 拖拽环绕 · 滚轮缩放 · 点击发光的物件</div>
+  <div id="hint">拖动环绕　·　双指或滚轮缩放　·　点击探索</div>
   <div id="caption"><span class="cap-main"></span><br /><span class="cap-sub"></span></div>
   <div id="covers">
     <div class="track">
@@ -295,6 +330,7 @@
       </div>
     </div>
   </div>
+  <button hidden id="pin">停留看细节</button>
   <button id="skip-intro">跳过开场 →</button>
 
   <div id="panel-mask">
