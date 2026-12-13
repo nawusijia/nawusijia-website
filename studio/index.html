@@ -77,22 +77,53 @@
       transition: opacity .45s ease, transform .45s ease;
       perspective: 700px;
     }
-    #covers.show { opacity: 1; transform: none; }
+    #covers.show { opacity: 1; transform: none; pointer-events: auto; }
     #covers .track {
       display: flex; width: max-content;
-      animation: cover-slide 22s linear infinite;
+      animation: cover-slide 28s linear infinite;
       transform-style: preserve-3d;
     }
-    #covers .set { display: flex; gap: 20px; padding-right: 20px; }
+    #covers:hover .track { animation-play-state: paused; }
+    #covers .set { display: flex; gap: 18px; padding-right: 18px; }
     #covers .card {
-      width: 110px; aspect-ratio: 3/4; flex: none;
+      position: relative;
+      width: 196px; aspect-ratio: 16/9; flex: none;
       border: 3px solid #0f0b14;
+      border-radius: 6px;
       box-shadow: 6px 6px 0 rgba(255,46,136,.85);
-      transform: rotateY(-18deg) rotateZ(-1.5deg);
+      transform: rotateY(-12deg) rotateZ(-1deg);
       background: #0f0b14;
       overflow: hidden;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      padding: 0;
+      text-align: left;
+    }
+    #covers .card:hover {
+      transform: translateY(-6px) scale(1.05);
+      border-color: var(--pink);
+      box-shadow: 0 10px 22px rgba(255,46,136,.55), 5px 5px 0 var(--blue);
+      z-index: 3;
     }
     #covers .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #covers .card .c-play {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-58%);
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,46,136,.92); color: #fff;
+      border: 2px solid #0f0b14;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; padding-left: 2px;
+      box-shadow: 2px 2px 0 #0f0b14;
+      opacity: .9; transition: transform .15s, background .15s;
+    }
+    #covers .card:hover .c-play { transform: translate(-50%,-58%) scale(1.14); background: var(--blue); color: #0f0b14; }
+    #covers .card .c-title {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 16px 8px 5px;
+      background: linear-gradient(to top, rgba(11,7,16,.95) 25%, transparent);
+      color: #fff; font: 700 11px/1.25 "PingFang SC", "Microsoft YaHei", sans-serif;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     @keyframes cover-slide { to { transform: translateX(-50%); } }
     #caption .cap-main {
       display: inline-block;
@@ -201,15 +232,15 @@
     }
     #panel-mask.open { display: flex; }
     #panel {
-      position: relative; width: min(560px, 88vw); max-height: 78vh; overflow: auto;
+      position: relative; width: min(820px, 92vw); max-height: 86vh; overflow: auto;
       background:
         radial-gradient(circle, rgba(255,46,136,.16) 1.6px, transparent 1.7px) 0 0/14px 14px,
         radial-gradient(circle, rgba(62,198,255,.12) 1.6px, transparent 1.7px) 7px 7px/14px 14px,
         var(--paper);
       border: 4px solid var(--ink);
-      clip-path: polygon(0 4%, 3% 0, 97% 1%, 100% 5%, 99% 96%, 96% 100%, 4% 99%, 0 95%);
+      clip-path: polygon(0 1.5%, 1.5% 0, 98.5% .6%, 100% 2%, 99.4% 98.5%, 98% 100%, 1.8% 99.4%, 0 98%);
       box-shadow: 8px 8px 0 var(--pink), 16px 16px 0 rgba(62,198,255,.5);
-      padding: 28px 26px 24px;
+      padding: 24px 24px 22px;
       font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink);
     }
     #panel-mask.open #panel { animation: glitch-in .35s steps(6) both; }
@@ -250,8 +281,8 @@
     }
     #panel-close:hover { transform: rotate(90deg) scale(1.1); background: var(--blue); }
     body.tour .mini-label, body.tour #hint { visibility:hidden; pointer-events:none; }
-    #covers {bottom: 3%; left:48%; right:0; mask-image:linear-gradient(to right,transparent,black 12%);}
-    #covers .card { width:min(12vh,9vw); }
+    #covers {bottom: 3%; left:42%; right:0; mask-image:linear-gradient(to right,transparent,black 10%);}
+    #covers .card { width:min(24vh,17vw); min-width: 148px; }
     #caption{bottom:6%}
     #caption .cap-main {font-size:clamp(23px,3.5vw,44px)}
     #skip-intro {right:22px;bottom:23%;background:#251832dc;color:white}
@@ -260,10 +291,10 @@
       #topbar {inset:16px 5px auto;flex-direction:column;align-items:center;gap:13px;}
       #topbar nav {gap:6px}
       #topbar nav button{font-size:13px;letter-spacing:1px;padding:10px 14px;}
-      #caption{bottom:12%}
+      #caption{bottom:16%}
       #caption .cap-sub{font-size:11px}
-      #covers{left:0;bottom:1%}
-      #covers .card{width:6.8vh}
+      #covers{left:0;bottom:1.5%}
+      #covers .card{width:136px; min-width:136px}
       #skip-intro{bottom:24%;right:12px}
       #hint{font-size:11px;padding:9px 13px;bottom:12%}
       .mini-label{font-size:10px;padding:6px 9px;letter-spacing:1px}
@@ -271,8 +302,81 @@
     @media(max-height:520px){.logo{font-size:14px}#topbar{top:6px;flex-direction:row}#hint{display:none}.mini-label{font-size:10px;padding:6px}}
     #home { border-width:0 0 0 7px;cursor:pointer; }
     #pin {position:fixed;z-index:26;right:18px;top:76px;padding:9px 15px;border:2px solid #ff91ba;border-radius:22px;font-weight:700;background:#27142fdf;color:#fff;cursor:pointer}
-    #panel .body{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    #panel .body img{width:100%;border:2px solid #24192b;border-radius:6px}
+    #panel .body{display:block}
+    .bili-stage{
+      margin-bottom: 14px;
+      background: #0f0b14;
+      border: 3px solid var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 4px 4px 0 var(--pink);
+    }
+    .bili-player-box{
+      position: relative; width: 100%; aspect-ratio: 16/9; background: #0b0710;
+    }
+    .bili-player-box iframe{
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+    .bili-meta{
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 14px; color: #fff; background: #14101a;
+    }
+    .bili-meta-left{ display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .bili-badge{
+      flex: none; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+      color: #0f0b14; background: var(--pink);
+    }
+    .bili-badge.claw{ background: var(--blue); }
+    .bili-meta-title{
+      font-size: 14px; font-weight: 800; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .bili-open-btn{
+      flex: none; display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 12px; border-radius: 99px;
+      background: var(--pink); color: #fff; font-size: 12px; font-weight: 800;
+      text-decoration: none; border: 2px solid #fff; transition: transform .12s, background .12s;
+    }
+    .bili-open-btn:hover{ background: var(--blue); color: #0f0b14; transform: translateY(-1px); }
+    .works-grid{
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px;
+    }
+    .work-card{
+      position: relative; display: flex; flex-direction: column;
+      border: 3px solid var(--ink); border-radius: 8px; overflow: hidden;
+      background: #fff; cursor: pointer; text-align: left; padding: 0;
+      transition: transform .14s, box-shadow .14s, border-color .14s;
+    }
+    .work-card:hover{
+      transform: translateY(-3px); border-color: var(--pink);
+      box-shadow: 4px 4px 0 var(--pink);
+    }
+    .work-card.active{
+      border-color: var(--pink); box-shadow: 4px 4px 0 var(--blue);
+      background: #fff0f7;
+    }
+    .work-thumb{
+      position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #14101a;
+    }
+    .work-thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+    .work-thumb .w-play{
+      position: absolute; right: 6px; bottom: 6px;
+      padding: 2px 7px; border-radius: 99px;
+      background: rgba(15,11,20,.86); color: #fff;
+      font-size: 10px; font-weight: 800; border: 1.5px solid var(--pink);
+    }
+    .work-card.active .work-thumb .w-play{ background: var(--pink); color: #fff; border-color: #fff; }
+    .work-info{ padding: 7px 9px 8px; }
+    .work-up{
+      display: inline-block; font-size: 10px; font-weight: 800;
+      padding: 1px 6px; border-radius: 4px; margin-bottom: 3px;
+      background: #ffe0ef; color: #b80054;
+    }
+    .work-up.claw{ background: #dcf4ff; color: #006699; }
+    .work-name{
+      font-size: 12.5px; font-weight: 800; line-height: 1.3; color: var(--ink);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
     @media(max-width:760px) {
       body.tour #topbar{top:10px;flex-direction:row;align-items:center;justify-content:center;gap:6px}
       body.tour #home{font-size:0;padding:9px;border-width:0 0 0 4px}
@@ -285,7 +389,7 @@
       #caption .cap-sub{letter-spacing:2px}
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-CnjwKN9j.js"></script>
+  <script type="module" crossorigin src="./assets/index-D4MwjmVR.js"></script>
 </head>
 <body>
   <div id="app"></div>
@@ -311,24 +415,7 @@
   <div id="hint">拖动环绕　·　双指或滚轮缩放　·　点击探索</div>
   <div id="caption"><span class="cap-main"></span><br /><span class="cap-sub"></span></div>
   <div id="covers">
-    <div class="track">
-      <div class="set">
-        <div class="card"><img src="./assets/poster-main.jpg" alt="" /></div>
-        <div class="card"><img src="./assets/poster-2.jpg" alt="" /></div>
-        <div class="card"><img src="./assets/poster-4.jpg" alt="" /></div>
-        <div class="card"><img src="./assets/poster-5.jpg" alt="" /></div>
-        <div class="card"><img src="./assets/poster-6.jpg" alt="" /></div>
-        <div class="card"><img src="./assets/poster-3.jpg" alt="" /></div>
-      </div>
-      <div class="set">
-        <div class="card"><img src="./assets/poster-main.jpg" alt="" /></div>
-        <div class="card"><img src="./assets/poster-2.jpg" alt="" /></div>
-        <div class="card"><img src="./assets/poster-4.jpg" alt="" /></div>
-        <div class="card"><img src="./assets/poster-5.jpg" alt="" /></div>
-        <div class="card"><img src="./assets/poster-6.jpg" alt="" /></div>
-        <div class="card"><img src="./assets/poster-3.jpg" alt="" /></div>
-      </div>
-    </div>
+    <div class="track" id="covers-track"></div>
   </div>
   <button hidden id="pin">停留看细节</button>
   <button id="skip-intro">跳过开场 →</button>
